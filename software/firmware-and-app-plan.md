@@ -203,8 +203,8 @@ Updates use the controller’s built-in USB update mode, which lives in read-onl
 3. The keyboard restarts on the new firmware; versioned settings carry over.
 4. If anything fails, bridging the BOOT tweezer pads forces the update mode and the app reflashes.
 
-- **First version:** firmware files from our website, flashed by the app.
-- **Later:** our own small bootloader that only accepts firmware signed by Thee Reality of Things, so a customer cannot load a tampered file by accident. The built-in mode stays as the last-resort recovery.
+- **First version:** firmware files from my website, flashed by the app.
+- **Later:** my own small bootloader that only accepts firmware signed by Thee Reality of Things, so a customer cannot load a tampered file by accident. The built-in mode stays as the last-resort recovery.
 - **To confirm on the board:** which USB port the chip’s built-in update mode uses on the AT32F405 (high-speed or full-speed), and its exact protocol.
 
 ## Testing
@@ -232,9 +232,9 @@ Most of the firmware is built and tested on a PC before the boards arrive; only 
 
 ## Licensing, clean-room rules and sale requirements
 
-The firmware and app stay closed source by using only permissively licensed parts and writing everything else fresh from datasheets and our own design.
+The firmware and app stay closed source by using only permissively licensed parts and writing everything else fresh from datasheets and my own design.
 
-**Parts we build on**
+**Parts to build on**
 
 | Part | License | Use |
 | --- | --- | --- |
@@ -247,7 +247,7 @@ The firmware and app stay closed source by using only permissively licensed part
 
 - No code from libhmk, hmkconf, QMK, Vial or any other GPL project is copied, translated or pasted in. Permissive code (ZMK, littlefs, Unity) may be used with its copyright notice kept.
 - Features are written from their behaviour (what the user sees), not from another project’s source.
-- Our own earlier work on Tetra’s scan (the select order, split groups, timer-driven scan design) is our design; it is rewritten fresh, since the draft patches sit inside libhmk’s GPL files.
+- My own earlier work on Tetra’s scan (the select order, split groups, timer-driven scan design) is my design; it is rewritten fresh, since the draft patches sit inside libhmk’s GPL files.
 - Every outside library is listed with its license in the repository.
 
 **Before selling**
@@ -273,7 +273,7 @@ Wooting’s lead comes as much from its app, ready-made defaults and analog ecos
 | Four onboard profiles shipped ready: typing, FPS rapid trigger, racing, mixed movement | Ship four tuned profiles; the keyboard is good before the app is opened |
 | Web app (PWA) with onboarding, live preview, SOCD and actuation testers, and a demo mode that works without a keyboard | Add onboarding, testers and a demo mode; the demo doubles as a try-it page on the website |
 | Frequent firmware and app updates; old firmware must update to keep using the app | Version check on connect, one-click update, settings carried over |
-| Open Analog SDK lets games read analog keys natively, through device plugins | Write a Tetra plugin for the Analog SDK so games that support Wooting analog also support Tetra; the SDK is MPL, so our plugin can stay closed |
+| Open Analog SDK lets games read analog keys natively, through device plugins | Write a Tetra plugin for the Analog SDK so games that support Wooting analog also support Tetra; the SDK is MPL, so my plugin can stay closed |
 
 The plugin is the biggest single win: Tetra joins an existing game ecosystem instead of building one.
 
@@ -303,17 +303,17 @@ The two groups want opposite things from the same key: gamers want every key to 
 
 Three permissive projects cover large parts of the plan (power-safe settings storage, a proven tap-hold and combo design, and the adaptive filter), so less has to be invented from scratch. Permissive (MIT, BSD, Apache) code can go into closed firmware as long as its copyright notice ships with it; GPL code cannot.
 
-**Code we can use**
+**Code I can use**
 
 | Project | License | What it gives Tetra |
 | --- | --- | --- |
-| [littlefs](https://github.com/littlefs-project/littlefs) | BSD-3 | Power-loss-safe, wear-levelled flash storage for microcontrollers, with a PC test suite; can replace our own settings log |
+| [littlefs](https://github.com/littlefs-project/littlefs) | BSD-3 | Power-loss-safe, wear-levelled flash storage for microcontrollers, with a PC test suite; can replace my own settings log |
 | [ZMK](https://zmk.dev/docs) | MIT | Hold-tap (mod-tap, layer-tap), tap dance, sticky keys, combos, macros, mouse keys; its hold-tap options are the reference for home-row mods |
 | [RMK](https://github.com/HaoboGu/rmk) | MIT or Apache 2.0 | A second modern keyboard engine in Rust to compare designs against, with its own app protocol (Rynk) |
 | [1€ filter](https://cristal.univ-lille.fr/~casiez/1euro) | BSD-3 implementations | The adaptive filter planned for the pipeline: strong smoothing when a key is still, little lag when it moves, two settings to tune |
 | [Unity Test](https://github.com/throwtheswitch/unity) | MIT | C unit tests that run on the PC and on Cortex-M; for the feature engine tests |
 | [Artery AT32 firmware libraries](https://github.com/ArteryTek) | BSD-3 for the other AT32 families; check the AT32F402/405 package | Register definitions, drivers and examples |
-| [Wooting Analog SDK](https://github.com/WootingKb/wooting-analog-sdk) | MPL 2.0 | Our Tetra plugin, so analog-aware games see Tetra |
+| [Wooting Analog SDK](https://github.com/WootingKb/wooting-analog-sdk) | MPL 2.0 | My Tetra plugin, so analog-aware games see Tetra |
 
 **Documents**
 
@@ -327,7 +327,7 @@ Three permissive projects cover large parts of the plan (power-safe settings sto
 
 **Not used**
 
-- QMK, Vial and libhmk are GPL; we read their user documentation for feature behaviour, never their source.
+- QMK, Vial and libhmk are GPL; I read their user documentation for feature behaviour, never their source.
 
 **For the next board revision**
 

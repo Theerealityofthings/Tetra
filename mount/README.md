@@ -1,6 +1,6 @@
 # Mounts: desk arms and thigh straps
 
-We want Tetra's halves to stand almost upright beside you, so your forearms can rest in a neutral position. Both ideas below use the same round metal puck on the back of each half.
+I want Tetra's halves to stand almost upright beside you, so your forearms can rest in a neutral position. Both ideas below use the same round metal puck on the back of each half.
 
 **Nothing here has been built.** It is a plan.
 
@@ -17,7 +17,7 @@ We want Tetra's halves to stand almost upright beside you, so your forearms can 
 
 ## Desk arms
 
-Each half would sit on its own articulating arm, for example a SmallRig magic arm with a 3/8" ARRI-pin end. The hinge moves in one direction and the puck supplies the rotation. We avoid ball joints because two of them are hard to set to the same angle.
+Each half would sit on its own articulating arm, for example a SmallRig magic arm with a 3/8" ARRI-pin end. The hinge moves in one direction and the puck supplies the rotation. I'm avoiding ball joints because two of them are hard to set to the same angle.
 
 ## Thigh straps (idea)
 

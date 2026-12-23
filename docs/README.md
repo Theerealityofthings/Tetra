@@ -10,14 +10,14 @@
 
 The notes were written while working, so they describe each version as if it were the current one. The newest version is on top.
 
-## A few things we learned
+## A few things I learned
 
-- **Screws matter more than expected.** Magnetic switches aren't soldered, so pulling a keycap lifts the plate. Five screws per half kept the lift small in our model.
+- **Screws matter more than expected.** Magnetic switches aren't soldered, so pulling a keycap lifts the plate. Five screws per half kept the lift small in my model.
 
   ![Plate lift at each key](../images/plate-lift-v14.png)
 
 - **Where wires run matters for noise.** Sensor lines are kept away from switching lines. After version 15, no sensor line runs within 0.5 mm of a switching line on the left board.
-- **One panel is cheaper than two orders.** Both boards in one frame saved about $65 per order in our December 2026 price check.
+- **One panel is cheaper than two orders.** Both boards in one frame saved about $65 per order in my December 2026 price check.
 
   ![Both boards in one order panel](../images/order-panel.png)
 

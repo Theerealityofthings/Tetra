@@ -2,7 +2,7 @@
 
 *Part of [Thee Reality of Things](https://github.com/Theerealityofthings). Nothing here is for sale or built yet.*
 
-A small split keyboard with magnetic switches, meant to be fast enough for gaming and gentle enough for typing all day. The name comes from its four-sided keys.
+A small split keyboard with magnetic switches, meant to be fast enough for gaming and gentle enough for typing all day. The aim is a keyboard that keeps you connected to the rest of the world without wearing out your hands. The name comes from its four-sided keys.
 
 **Status: designed, not built.** Circuit boards and a case exist as files. They were drawn for an older key plan and have to be redrawn. Nobody has typed on a Tetra.
 
@@ -10,16 +10,16 @@ A small split keyboard with magnetic switches, meant to be fast enough for gamin
 
 *Render of the board version 22 case, with simplified keycaps. It has 18 keys per half. The plan has since moved to 19.*
 
-## What we are aiming for
+## What I'm aiming for
 
 | | Plan | How sure |
 |---|---|---|
-| Keys | 19 per half: 16 for the fingers, 3 for the thumb | Follows from the letter layout we are searching for; final once that is |
-| Key arrangement | Row stagger: top and bottom rows shifted half a key toward the pinky | Best or close to best in our stagger tests |
+| Keys | 19 per half: 16 for the fingers, 3 for the thumb | Follows from the letter layout I'm searching for; final once that is |
+| Key arrangement | Row stagger: top and bottom rows shifted half a key toward the pinky | Best or close to best in my stagger tests |
 | Key size | 17 × 15 mm, pinky and thumb keys 15 × 15 mm, 0.25 mm between caps | Decided |
 | Switch | Kailh Star Magnetic Mini, low profile, 2.8 mm travel | Decided; no sample measured yet |
 | Sensing | One Hall sensor under each key | Designed |
-| Trigger point | Set anywhere in steps of about 0.01 mm | Real precision depends on noise we haven't measured |
+| Trigger point | Set anywhere in steps of about 0.01 mm | Real precision depends on noise I haven't measured |
 | Speed | 8,000 reports a second, about 90 µs from key to cable on average | Calculated |
 | Connection | One USB-C cable to the computer, one between the halves | Designed |
 | Case | Machined aluminum, 10.7 mm thick without keycaps, about 115 × 74 mm per half | Designed, to be redrawn |
@@ -29,7 +29,7 @@ A small split keyboard with magnetic switches, meant to be fast enough for gamin
 
 ![The 19 keys on each half](images/key-plan.png)
 
-Because the top and bottom rows sit half a key over, each of their keys lies between two fingers. Either one can press it. That is called alternate fingering, and the letter layout we are making for Tetra with our program Troter is built around it: if one finger would have to press twice in a row, its neighbor can take one of the keys.
+Because the top and bottom rows sit half a key over, each of their keys lies between two fingers. Either one can press it. That is called alternate fingering, and the letter layout I'm making for Tetra with my program [Troter](https://github.com/Theerealityofthings/Troter) is built around it: if one finger would have to press twice in a row, its neighbor can take one of the keys.
 
 The three thumb keys sit in a straight row directly under the bottom row.
 
@@ -74,7 +74,7 @@ flowchart LR
 
 ## A computer inside (next step)
 
-We would like Tetra to give [Simul](https://github.com/Theerealityofthings/simul), our smart glasses project, a faster computer and more battery, all inside the aluminum case, with no add-on on the back. First estimates:
+I'd like Tetra to give [Simul](https://github.com/Theerealityofthings/simul), my smart glasses project, a faster computer and more battery, all inside the aluminum case, with no add-on on the back. First estimates:
 
 | | Left half | Right half |
 |---|---|---|
@@ -94,13 +94,13 @@ These are estimates from the case drawing. A battery next to machined metal and 
 | Folder | What is in it |
 |---|---|
 | [`hardware/boards-v22/`](hardware/boards-v22/) | KiCad files for the row-stagger boards, the newest version |
-| [`hardware/boards-v20/`](hardware/boards-v20/) | KiCad files for the column-stagger boards, kept as our best version of that kind |
+| [`hardware/boards-v20/`](hardware/boards-v20/) | KiCad files for the column-stagger boards, kept as the best version of that kind |
 | [`hardware/case-v22/`](hardware/case-v22/) | Case drawing, laser marking files and the script that makes the 3D models |
 | [`hardware/case-release-1/`](hardware/case-release-1/) | STEP models of the older column-stagger case |
 | [`hardware/keycaps/`](hardware/keycaps/) | Keycap sizes and the script that makes them |
 | [`hardware/generators/`](hardware/generators/) | The Python code that draws and routes the boards |
 | [`firmware/`](firmware/README.md) | Scan driver drafts for the open-source libhmk firmware |
-| [`software/`](software/README.md) | Plans for our own firmware and Tial, the settings app |
+| [`software/`](software/README.md) | Plans for my own firmware and Tial, the settings app |
 | [`mount/`](mount/README.md) | Holding Tetra on desk arms or thigh straps |
 | [`docs/`](docs/README.md) | Design notes for every version, thumb research, order steps |
 | [`geminal/`](geminal/README.md) | The first study for Geminal, a later keyboard with six- or eight-sided keys |
@@ -121,7 +121,7 @@ A version with a computer and battery inside is also planned. [Geminal](geminal/
 
 ## Credits
 
-- [libhmk](https://github.com/peppapighs/libhmk) by peppapighs: open-source firmware for magnetic keyboards. Our scan drafts patch it and follow its GPL-3.0 license.
+- [libhmk](https://github.com/peppapighs/libhmk) by peppapighs: open-source firmware for magnetic keyboards. My scan drafts patch it and follow its GPL-3.0 license.
 - KiCad's footprint library (CC BY-SA 4.0 with KiCad's exception), used in the board files.
 
 Designed by Yves Glavtcheff with help from Claude, an AI model by Anthropic.

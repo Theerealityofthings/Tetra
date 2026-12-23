@@ -1,6 +1,6 @@
 # Firmware drafts
 
-**Drafts. None of this has run on a real chip.** They patch [libhmk](https://github.com/peppapighs/libhmk), an open-source firmware for magnetic keyboards, and follow its GPL-3.0 license. The plan is to use them only to test the first boards, and to write our own firmware for the finished keyboard ([plan](../software/firmware-and-app-plan.md)). No GPL code may be copied into that.
+**Drafts. None of this has run on a real chip.** They patch [libhmk](https://github.com/peppapighs/libhmk), an open-source firmware for magnetic keyboards, and follow its GPL-3.0 license. The plan is to use them only to test the first boards, and to write my own firmware for the finished keyboard ([plan](../software/firmware-and-app-plan.md)). No GPL code may be copied into that.
 
 | Draft | What it does | Checked how |
 |---|---|---|

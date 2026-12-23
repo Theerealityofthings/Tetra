@@ -1,6 +1,6 @@
 # Where it started (14 December 2026)
 
-Before Tetra there was a 34-key split keyboard with mechanical Kailh Choc switches, two Raspberry Pi Picos and QMK firmware. It was fully drawn and then replaced when we moved to magnetic switches.
+Before Tetra there was a 34-key split keyboard with mechanical Kailh Choc switches, two Raspberry Pi Picos and QMK firmware. It was fully drawn and then replaced when I moved to magnetic switches.
 
 | | |
 |---|---|

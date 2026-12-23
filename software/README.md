@@ -16,9 +16,9 @@ The mock-up still shows the older 18-key plan. The pages' source is in [`tial-mo
 
 ## Tetra's firmware (plan)
 
-The keyboard's own program, planned from scratch so that every feature can be changed in the app. Our goal is about 90 microseconds on average from a key crossing its trigger point to the report on the USB cable. That is a calculation, not a measurement.
+The keyboard's own program, planned from scratch so that every feature can be changed in the app. My goal is about 90 microseconds on average from a key crossing its trigger point to the report on the USB cable. That is a calculation, not a measurement.
 
 - [Full plan: scanning, features, storage, app protocol, updates, testing](firmware-and-app-plan.md)
 - [Scan driver drafts](../firmware/README.md)
 
-The letter layout we are making for Tetra will need some features this plan doesn't cover yet. We will add them once the layout is final.
+The letter layout I'm making for Tetra will need some features this plan doesn't cover yet. I'll add them once the layout is final.
