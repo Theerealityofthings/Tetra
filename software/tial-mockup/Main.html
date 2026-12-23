@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tetra keymap</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+body{margin:0;background:#0D0E11}
+a{color:#5BB8FF}a:hover{color:#8FD0FF}
+button{font-family:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid #5BB8FF;outline-offset:2px}
+</style>
+</helmet>
+<div style="min-height: 940px; background: #0D0E11; color: #E8EAEE; font-family: Inter, system-ui, sans-serif; font-size: 14px; display: flex; flex-direction: column">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; padding: 14px 24px; border-bottom: 1px solid #262A33; background: #111318">
+<div style="display: flex; align-items: baseline; gap: 10px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px; letter-spacing: 0.5px">TIAL</span>
+<span style="color: #9AA1AE; font-size: 12px">Tetra Release 1 · Thee Reality of Things</span>
+</div>
+<nav aria-label="Profiles" style="display: flex; gap: 6px; flex-wrap: wrap">
+<sc-for list="{{profiles}}" as="p" hint-placeholder-count="4">
+<button onClick="{{p.pick}}" style="min-height: 36px; padding: 0 14px; border-radius: 8px; border: 1px solid {{p.bd}}; background: {{p.bg}}; color: {{p.fg}}; font-size: 13px; font-weight: 500">{{p.n}} · {{p.name}}</button>
+</sc-for>
+</nav>
+<div style="margin-left: auto; display: flex; align-items: center; gap: 18px; flex-wrap: wrap">
+<span style="display: flex; align-items: center; gap: 8px; color: #B9BFCA; font-size: 13px"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #4CC38A"></span>Connected · both halves · 8 kHz</span>
+<span style="color: #9AA1AE; font-size: 12px; font-family: 'JetBrains Mono', monospace">Saved to keyboard</span>
+<button style="min-height: 36px; padding: 0 14px; border-radius: 8px; border: 1px solid #2E333D; background: #1A1D24; color: #E8EAEE; font-size: 13px">Undo</button>
+</div>
+</header>
+
+<div style="display: flex; flex-wrap: wrap; flex: 1">
+
+<aside style="flex: 1 1 200px; max-width: 232px; padding: 20px 14px; border-right: 1px solid #262A33; background: #111318; display: flex; flex-direction: column; gap: 4px">
+<div style="color: #9AA1AE; font-size: 11px; letter-spacing: 1px; padding: 0 10px 6px">LAYOUT</div>
+<a href="#" style="padding: 10px; border-radius: 8px; background: #1C2633; color: #E8EAEE; text-decoration: none; font-weight: 500">Keymap and layers</a>
+<a href="Adaptive.dc.html" style="padding: 10px; border-radius: 8px; color: #C9CED7; text-decoration: none">Adaptive keys and magic</a>
+<a href="#" style="padding: 10px; border-radius: 8px; color: #C9CED7; text-decoration: none">Combos</a>
+<a href="#" style="padding: 10px; border-radius: 8px; color: #C9CED7; text-decoration: none">Tap dance, leader, overrides</a>
+<a href="#" style="padding: 10px; border-radius: 8px; color: #C9CED7; text-decoration: none">Macros</a>
+<div style="color: #9AA1AE; font-size: 11px; letter-spacing: 1px; padding: 16px 10px 6px">PERFORMANCE</div>
+<a href="Performance.dc.html" style="padding: 10px; border-radius: 8px; color: #C9CED7; text-decoration: none">Actuation and rapid trigger</a>
+<a href="#" style="padding: 10px; border-radius: 8px; color: #C9CED7; text-decoration: none">Dynamic keystroke and null bind</a>
+<a href="#" style="padding: 10px; border-radius: 8px; color: #C9CED7; text-decoration: none">Gamepad</a>
+<div style="color: #9AA1AE; font-size: 11px; letter-spacing: 1px; padding: 16px 10px 6px">DEVICE</div>
+<a href="#" style="padding: 10px; border-radius: 8px; color: #C9CED7; text-decoration: none">Profiles</a>
+<a href="#" style="padding: 10px; border-radius: 8px; color: #C9CED7; text-decoration: none">Calibration and testers</a>
+<a href="#" style="padding: 10px; border-radius: 8px; color: #C9CED7; text-decoration: none">Firmware update</a>
+</aside>
+
+<main style="flex: 999 1 560px; min-width: 0; padding: 24px 28px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px">
+<div>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 600">Keymap</h1>
+<p style="margin: 6px 0 0; color: #9AA1AE">Click a key, then choose what it sends. Changes save to the keyboard as you make them.</p>
+</div>
+<div role="tablist" aria-label="Layers" style="display: flex; gap: 4px; padding: 4px; border-radius: 10px; background: #15171C; border: 1px solid #262A33; flex-wrap: wrap">
+<sc-for list="{{layers}}" as="l" hint-placeholder-count="4">
+<button role="tab" onClick="{{l.pick}}" style="min-height: 34px; padding: 0 14px; border-radius: 7px; border: 0; background: {{l.bg}}; color: {{l.fg}}; font-size: 13px; font-weight: 500">{{l.name}}</button>
+</sc-for>
+<button aria-label="Add layer" style="min-height: 34px; width: 34px; border-radius: 7px; border: 0; background: transparent; color: #9AA1AE; font-size: 18px">+</button>
+</div>
+</div>
+
+<section aria-label="Keyboard" style="background: #121419; border: 1px solid #262A33; border-radius: 14px; padding: 28px 20px 20px; display: flex; flex-direction: column; align-items: center; gap: 18px">
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 28px 72px">
+<div style="position: relative; width: 310px; height: 262px">
+<sc-for list="{{left}}" as="k" hint-placeholder-count="18">
+<button onClick="{{k.pick}}" aria-label="{{k.aria}}" style="position: absolute; left: {{k.x}}px; top: {{k.y}}px; width: {{k.w}}px; height: {{k.h}}px; box-sizing: border-box; border-radius: 8px; border: 1px solid {{k.bd}}; background: {{k.bg}}; color: #E8EAEE; padding: 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; transform: rotate({{k.r}}deg)"><span style="font-size: 14px; font-weight: 600">{{k.tap}}</span><span style="font-size: 10px; color: #FFB067; font-weight: 500">{{k.hold}}</span></button>
+</sc-for>
+</div>
+<div style="position: relative; width: 310px; height: 262px">
+<sc-for list="{{right}}" as="k" hint-placeholder-count="18">
+<button onClick="{{k.pick}}" aria-label="{{k.aria}}" style="position: absolute; left: {{k.x}}px; top: {{k.y}}px; width: {{k.w}}px; height: {{k.h}}px; box-sizing: border-box; border-radius: 8px; border: 1px solid {{k.bd}}; background: {{k.bg}}; color: #E8EAEE; padding: 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; transform: rotate({{k.r}}deg)"><span style="font-size: 14px; font-weight: 600">{{k.tap}}</span><span style="font-size: 10px; color: #FFB067; font-weight: 500">{{k.hold}}</span></button>
+</sc-for>
+</div>
+</div>
+<div style="display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; color: #9AA1AE; font-size: 12px">
+<span><span style="color: #E8EAEE; font-weight: 600">A</span> tap</span>
+<span><span style="color: #FFB067; font-weight: 600">Shift</span> hold</span>
+<span><span style="color: #5BB8FF; font-weight: 600">Outline</span> selected key</span>
+</div>
+</section>
+
+<section aria-label="Choose a key" style="background: #121419; border: 1px solid #262A33; border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+<label for="kc-search" style="font-weight: 600">Assign to {{sel.tap}}</label>
+<input id="kc-search" placeholder="Search keys, symbols, layers, media" style="flex: 1 1 260px; min-height: 40px; box-sizing: border-box; padding: 0 12px; border-radius: 8px; border: 1px solid #2E333D; background: #0D0E11; color: #E8EAEE; font-size: 14px">
+</div>
+<div style="display: flex; gap: 6px; flex-wrap: wrap">
+<span style="padding: 6px 12px; border-radius: 999px; background: #1C2633; color: #8FD0FF; font-size: 12px; font-weight: 500">Letters and numbers</span>
+<span style="padding: 6px 12px; border-radius: 999px; background: #1A1D24; color: #C9CED7; font-size: 12px">Modifiers</span>
+<span style="padding: 6px 12px; border-radius: 999px; background: #1A1D24; color: #C9CED7; font-size: 12px">Layers</span>
+<span style="padding: 6px 12px; border-radius: 999px; background: #1A1D24; color: #C9CED7; font-size: 12px">Symbols</span>
+<span style="padding: 6px 12px; border-radius: 999px; background: #1A1D24; color: #C9CED7; font-size: 12px">Media and system</span>
+<span style="padding: 6px 12px; border-radius: 999px; background: #1A1D24; color: #C9CED7; font-size: 12px">Mouse</span>
+<span style="padding: 6px 12px; border-radius: 999px; background: #2A2118; color: #FFB067; font-size: 12px">Tetra: magic, repeat, caps word</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{codes}}" as="c" hint-placeholder-count="26">
+<button style="min-height: 40px; border-radius: 7px; border: 1px solid #2A2E37; background: #1A1D24; color: #E8EAEE; font-size: 13px">{{c}}</button>
+</sc-for>
+</div>
+</section>
+</main>
+
+<aside aria-label="Selected key" style="flex: 1 1 300px; max-width: 340px; padding: 24px 22px; border-left: 1px solid #262A33; background: #111318; display: flex; flex-direction: column; gap: 18px">
+<div>
+<div style="color: #9AA1AE; font-size: 11px; letter-spacing: 1px">SELECTED KEY</div>
+<div style="display: flex; align-items: baseline; gap: 10px; margin-top: 6px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 600">{{sel.tap}}</span>
+<span style="color: #9AA1AE">{{sel.where}}</span>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<div style="background: #1A1D24; border: 1px solid #2A2E37; border-radius: 10px; padding: 12px">
+<div style="color: #9AA1AE; font-size: 12px">Tap</div>
+<div style="font-size: 17px; font-weight: 600; margin-top: 4px">{{sel.tap}}</div>
+</div>
+<div style="background: #1E1914; border: 1px solid #4A3420; border-radius: 10px; padding: 12px">
+<div style="color: #D9A57A; font-size: 12px">Hold</div>
+<div style="font-size: 17px; font-weight: 600; margin-top: 4px; color: #FFB067">{{sel.holdText}}</div>
+</div>
+</div>
+<sc-if value="{{sel.isHold}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 12px; padding-top: 4px">
+<div style="font-weight: 600">Tap or hold</div>
+<div style="display: flex; justify-content: space-between; color: #C9CED7"><span>Hold time</span><span style="font-family: 'JetBrains Mono', monospace">250 ms</span></div>
+<div aria-hidden="true" style="height: 6px; border-radius: 3px; background: #262A33"><div style="width: 50%; height: 6px; border-radius: 3px; background: #FF9F43"></div></div>
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="color: #C9CED7">Chordal hold (other hand only)</span><span style="padding: 3px 10px; border-radius: 999px; background: #173226; color: #6FE0A8; font-size: 12px; font-weight: 600">On</span></div>
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="color: #C9CED7">Flow tap while typing</span><span style="font-family: 'JetBrains Mono', monospace">150 ms</span></div>
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="color: #C9CED7">Letters never reorder</span><span style="padding: 3px 10px; border-radius: 999px; background: #173226; color: #6FE0A8; font-size: 12px; font-weight: 600">On</span></div>
+</div>
+</sc-if>
+<div style="display: flex; flex-direction: column; gap: 12px; padding-top: 14px; border-top: 1px solid #262A33">
+<div style="font-weight: 600">Analog</div>
+<div style="display: flex; justify-content: space-between"><span style="color: #C9CED7">Actuation point</span><span style="font-family: 'JetBrains Mono', monospace">{{sel.act}} mm</span></div>
+<div style="display: flex; justify-content: space-between"><span style="color: #C9CED7">Rapid trigger</span><span style="font-family: 'JetBrains Mono', monospace">{{sel.rt}}</span></div>
+<a href="Performance.dc.html" style="font-size: 13px">Tune in Actuation and rapid trigger</a>
+</div>
+<div style="margin-top: auto; padding: 14px; border-radius: 10px; background: #15171C; border: 1px solid #262A33; color: #B9BFCA; font-size: 13px; line-height: 1.5">Gaming profiles keep every key single-purpose, so nothing waits. Home-row mods live in Typing.</div>
+</aside>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":940}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { prof: 1, layer: 0, side: 'L', idx: 8 }; }
+  renderVals() {
+    const s = this.state;
+    const profs = ['Gaming', 'Typing', 'Racing', 'Mixed'];
+    const profiles = profs.map((name, i) => ({ n: i + 1, name, pick: () => this.setState({ prof: i }),
+      bg: s.prof === i ? '#1C2633' : '#15171C', bd: s.prof === i ? '#5BB8FF' : '#2A2E37', fg: s.prof === i ? '#E8EAEE' : '#B9BFCA' }));
+    const L = {
+      Base: { l: ['Q','W','E','R','T','A|Super','S|Alt','D|Ctrl','F|Shift','G','Z','X','C','V','B','Esc|Media','Space|Nav','Tab|Mouse'],
+              r: ['Y','U','I','O','P','H','J|Shift','K|Ctrl','L|Alt',"'|Super",'N','M',',','.','/','Enter|Sym','Bksp|Num','Del|Fn'] },
+      Nav: { l: ['','','','','','Super','Alt','Ctrl','Shift','','','','','','','','▼',''],
+             r: ['Redo','Paste','Copy','Cut','Undo','Caps wd','←','↓','↑','→','Ins','Home','PgDn','PgUp','End','Enter','Bksp','Del'] },
+      Num: { l: ['[','7','8','9',']',';','4','5','6','=','`','1','2','3','\\','.','0','-'],
+             r: ['','','','','','','Shift','Ctrl','Alt','Super','','','','','','','▼',''] },
+      Sym: { l: ['{','&','*','(','}',':','$','%','^','+','~','!','@','#','|','(',')','_'],
+             r: ['','','','','','','Shift','Ctrl','Alt','Super','','','','','','▼','',''] }
+    };
+    const names = Object.keys(L);
+    const cur = L[names[s.layer]];
+    const layers = names.map((name, i) => ({ name, pick: () => this.setState({ layer: i }),
+      bg: s.layer === i ? '#26303D' : 'transparent', fg: s.layer === i ? '#E8EAEE' : '#9AA1AE' }));
+    const colX = [0, 57, 121, 185, 249], colW = [51, 58, 58, 58, 58], stag = [20, 6, 0, 6, 14];
+    const thumbs = [{ x: 132, y: 204, r: -6 }, { x: 192, y: 210, r: -2 }, { x: 252, y: 214, r: 4 }];
+    const geo = [];
+    for (let row = 0; row < 3; row++) for (let c = 0; c < 5; c++) geo.push({ x: colX[c], y: stag[c] + row * 57, w: colW[c], h: 51, r: 0 });
+    thumbs.forEach(t => geo.push({ x: t.x, y: t.y, w: 51, h: 51, r: t.r }));
+    const gaming = s.prof !== 1;
+    const make = (side, arr) => arr.map((v, i) => {
+      const g = side === 'L' ? geo[i] : geo[i < 15 ? Math.floor(i / 5) * 5 + 4 - (i % 5) : 32 - i];
+      const parts = v.split('|');
+      const tap = parts[0];
+      const hold = gaming && i < 15 && parts[0].length === 1 ? '' : parts[1];
+      const on = s.side === side && s.idx === i;
+      const x = side === 'L' ? g.x : 310 - g.x - g.w;
+      return { tap: tap || '·', hold: hold || '', x, y: g.y, w: g.w, h: g.h, r: side === 'L' ? g.r : -g.r,
+        bg: on ? '#1C2633' : (i > 14 ? '#1A1C22' : '#1E2129'), bd: on ? '#5BB8FF' : '#30353F',
+        aria: (tap || 'empty') + (hold ? ', hold ' + hold : ''), pick: () => this.setState({ side, idx: i }) };
+    });
+    const left = make('L', cur.l), right = make('R', cur.r);
+    const k = (s.side === 'L' ? left : right)[s.idx];
+    const fingers = ['pinky', 'ring', 'middle', 'index', 'inner index'];
+    const where = (s.side === 'L' ? 'Left ' : 'Right ') + (s.idx > 14 ? 'thumb ' + (s.side === 'L' ? s.idx - 14 : 18 - s.idx) : fingers[s.side === 'L' ? s.idx % 5 : 4 - (s.idx % 5)] + ', row ' + (Math.floor(s.idx / 5) + 1));
+    return { profiles, layers, left, right,
+      sel: { tap: k.tap, where, holdText: k.hold || 'Nothing', isHold: !!k.hold, act: gaming ? '0.60' : '1.20', rt: gaming ? 'On · 0.15 mm' : 'Off' },
+      codes: ['A','B','C','D','E','F','G','H','I','J','K','L','M','N','O','P','Q','R','S','T','U','V','W','X','Y','Z'] };
+  }
+}
+</script>
+</body>
+</html>

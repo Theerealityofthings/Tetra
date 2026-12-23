@@ -1,5 +1,7 @@
 # Tetra
 
+*Part of [Thee Reality of Things](https://github.com/Theerealityofthings). Nothing here is for sale or built yet.*
+
 A small split keyboard with magnetic switches, meant to be fast enough for gaming and gentle enough for typing all day. The name comes from its four-sided keys.
 
 **Status: designed, not built.** Circuit boards and a case exist as files. They were drawn for an older key plan and have to be redrawn. Nobody has typed on a Tetra.
@@ -12,7 +14,7 @@ A small split keyboard with magnetic switches, meant to be fast enough for gamin
 
 | | Plan | How sure |
 |---|---|---|
-| Keys | 19 per half: 16 for the fingers, 3 for the thumb | Follows from the layout search; final once the layout is |
+| Keys | 19 per half: 16 for the fingers, 3 for the thumb | Follows from the letter layout we are searching for; final once that is |
 | Key arrangement | Row stagger: top and bottom rows shifted half a key toward the pinky | Best or close to best in our stagger tests |
 | Key size | 17 × 15 mm, pinky and thumb keys 15 × 15 mm, 0.25 mm between caps | Decided |
 | Switch | Kailh Star Magnetic Mini, low profile, 2.8 mm travel | Decided; no sample measured yet |
@@ -21,13 +23,13 @@ A small split keyboard with magnetic switches, meant to be fast enough for gamin
 | Speed | 8,000 reports a second, about 90 µs from key to cable on average | Calculated |
 | Connection | One USB-C cable to the computer, one between the halves | Designed |
 | Case | Machined aluminum, 10.7 mm thick without keycaps, about 115 × 74 mm per half | Designed, to be redrawn |
-| Mount | A metal puck with 24 marked angles, [see mounts](../mount/README.md) | Designed |
+| Mount | A metal puck with 24 marked angles, [see mounts](mount/README.md) | Designed |
 
 ### The new key plan
 
 ![The 19 keys on each half](images/key-plan.png)
 
-Because the top and bottom rows sit half a key over, each of their keys lies between two fingers. Either one can press it. That is called alternate fingering, and the layout we are making for Tetra is built around it: if one finger would have to press twice in a row, its neighbor can take one of the keys.
+Because the top and bottom rows sit half a key over, each of their keys lies between two fingers. Either one can press it. That is called alternate fingering, and the letter layout we are making for Tetra with our program Troter is built around it: if one finger would have to press twice in a row, its neighbor can take one of the keys.
 
 The three thumb keys sit in a straight row directly under the bottom row.
 
@@ -72,7 +74,7 @@ flowchart LR
 
 ## A computer inside (next step)
 
-We would like Tetra to give Simul a faster computer and more battery, all inside the aluminum case, with no add-on on the back. First estimates:
+We would like Tetra to give [Simul](https://github.com/Theerealityofthings/simul), our smart glasses project, a faster computer and more battery, all inside the aluminum case, with no add-on on the back. First estimates:
 
 | | Left half | Right half |
 |---|---|---|
@@ -98,8 +100,28 @@ These are estimates from the case drawing. A battery next to machined metal and 
 | [`hardware/keycaps/`](hardware/keycaps/) | Keycap sizes and the script that makes them |
 | [`hardware/generators/`](hardware/generators/) | The Python code that draws and routes the boards |
 | [`firmware/`](firmware/README.md) | Scan driver drafts for the open-source libhmk firmware |
+| [`software/`](software/README.md) | Plans for our own firmware and Tial, the settings app |
+| [`mount/`](mount/README.md) | Holding Tetra on desk arms or thigh straps |
 | [`docs/`](docs/README.md) | Design notes for every version, thumb research, order steps |
 | [`geminal/`](geminal/README.md) | The first study for Geminal, a later keyboard with six- or eight-sided keys |
 | [`earlier-boards/`](earlier-boards/README.md) | Where it started: mechanical switches, a thumbstick, a touchpad |
 
 Please have someone qualified check these files before ordering or building from them. They have passed software checks only.
+
+## Versions of Tetra
+
+Tetra is the family of keyboards with four-sided keys. A version adds a word for what makes it different.
+
+| Name | What it is |
+|---|---|
+| **Tetra** | Row stagger, 19 keys per half. The one being designed now |
+| **Tetra Col** | Column stagger. Board version 20 is the starting point |
+
+A version with a computer and battery inside is also planned. [Geminal](geminal/README.md), with six- or eight-sided keys, would be a separate keyboard and gets its own repository when it has its first board.
+
+## Credits
+
+- [libhmk](https://github.com/peppapighs/libhmk) by peppapighs: open-source firmware for magnetic keyboards. Our scan drafts patch it and follow its GPL-3.0 license.
+- KiCad's footprint library (CC BY-SA 4.0 with KiCad's exception), used in the board files.
+
+Designed by Yves Glavtcheff with help from Claude, an AI model by Anthropic.

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tetra adaptive keys and magic</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+body{margin:0;background:#0D0E11}
+a{color:#5BB8FF}a:hover{color:#8FD0FF}
+button{font-family:inherit;cursor:pointer}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%;border:1px solid #262A33;border-radius:10px}
+.t th,.t td{padding:10px 12px;text-align:left;border-bottom:1px solid #22262E}
+.t thead th{background:#15171C;color:#9AA1AE;font-size:12px;font-weight:500}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
+</style>
+</helmet>
+<div style="min-height: 940px; background: #0D0E11; color: #E8EAEE; font-family: Inter, system-ui, sans-serif; font-size: 14px; display: flex; flex-direction: column">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; padding: 14px 24px; border-bottom: 1px solid #262A33; background: #111318">
+<div style="display: flex; align-items: baseline; gap: 10px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px; letter-spacing: 0.5px">TIAL</span>
+<span style="color: #9AA1AE; font-size: 12px">Tetra Release 1 · Thee Reality of Things</span>
+</div>
+<span style="min-height: 36px; display: flex; align-items: center; padding: 0 14px; border-radius: 8px; border: 1px solid #5BB8FF; background: #1C2633; font-size: 13px; font-weight: 500">2 · Typing</span>
+<div style="margin-left: auto; display: flex; align-items: center; gap: 18px">
+<span style="display: flex; align-items: center; gap: 8px; color: #B9BFCA; font-size: 13px"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #4CC38A"></span>Connected</span>
+<a href="Main.dc.html" style="font-size: 13px">Back to keymap</a>
+</div>
+</header>
+
+<div style="padding: 24px 28px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px">
+<div>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 600">Adaptive keys and magic</h1>
+<p style="margin: 6px 0 0; color: #9AA1AE; max-width: 640px">Keys that change based on what you just typed, to remove awkward same-finger letter pairs. Rules only apply in profiles where they are turned on.</p>
+</div>
+<button style="min-height: 40px; padding: 0 16px; border-radius: 8px; border: 0; background: #5BB8FF; color: #0D0E11; font-size: 14px; font-weight: 600">Add rule</button>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 20px">
+<section aria-labelledby="ak" style="flex: 1 1 420px; min-width: 0; background: #121419; border: 1px solid #262A33; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+<div>
+<h2 id="ak" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 600">Adaptive keys</h2>
+<p style="margin: 4px 0 0; color: #9AA1AE; font-size: 13px">After one key, this key sends something else.</p>
+</div>
+<table class="t">
+<thead><tr><th scope="col" style="width: 22%">After</th><th scope="col" style="width: 22%">Press</th><th scope="col" style="width: 26%">Sends</th><th scope="col" style="width: 30%">Within</th></tr></thead>
+<tbody>
+<tr><td style="font-family: 'JetBrains Mono', monospace">M</td><td style="font-family: 'JetBrains Mono', monospace">H</td><td style="font-family: 'JetBrains Mono', monospace; color: #8FD0FF">MB</td><td style="font-family: 'JetBrains Mono', monospace; color: #C9CED7">300 ms</td></tr>
+<tr><td style="font-family: 'JetBrains Mono', monospace">G</td><td style="font-family: 'JetBrains Mono', monospace">M</td><td style="font-family: 'JetBrains Mono', monospace; color: #8FD0FF">GL</td><td style="font-family: 'JetBrains Mono', monospace; color: #C9CED7">300 ms</td></tr>
+<tr><td style="font-family: 'JetBrains Mono', monospace">[YOUR KEY]</td><td style="font-family: 'JetBrains Mono', monospace">[KEY]</td><td style="font-family: 'JetBrains Mono', monospace; color: #8FD0FF">[OUTPUT]</td><td style="font-family: 'JetBrains Mono', monospace; color: #C9CED7">300 ms</td></tr>
+</tbody>
+</table>
+</section>
+
+<section aria-labelledby="as" style="flex: 1 1 420px; min-width: 0; background: #121419; border: 1px solid #262A33; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+<div>
+<h2 id="as" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 600">Adaptive swaps</h2>
+<p style="margin: 4px 0 0; color: #9AA1AE; font-size: 13px">Right after one key, two keys trade places. No extra key needed.</p>
+</div>
+<table class="t">
+<thead><tr><th scope="col" style="width: 30%">Right after</th><th scope="col" style="width: 40%">Swap</th><th scope="col" style="width: 30%">For</th></tr></thead>
+<tbody>
+<tr><td style="font-family: 'JetBrains Mono', monospace">S</td><td style="font-family: 'JetBrains Mono', monospace; color: #8FD0FF">C ⇄ W</td><td style="font-family: 'JetBrains Mono', monospace; color: #C9CED7">1 key</td></tr>
+<tr><td style="font-family: 'JetBrains Mono', monospace">[YOUR KEY]</td><td style="font-family: 'JetBrains Mono', monospace; color: #8FD0FF">[KEY] ⇄ [KEY]</td><td style="font-family: 'JetBrains Mono', monospace; color: #C9CED7">1 key</td></tr>
+</tbody>
+</table>
+</section>
+
+<section aria-labelledby="mk" style="flex: 1 1 420px; min-width: 0; background: #121419; border: 1px solid #262A33; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+<div>
+<h2 id="mk" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 600">Magic and repeat</h2>
+<p style="margin: 4px 0 0; color: #9AA1AE; font-size: 13px">Magic sends what usually follows the last key. Repeat sends the last key again.</p>
+</div>
+<table class="t">
+<thead><tr><th scope="col" style="width: 35%">Last key</th><th scope="col" style="width: 65%">Magic sends</th></tr></thead>
+<tbody>
+<tr><td style="font-family: 'JetBrains Mono', monospace">.</td><td style="font-family: 'JetBrains Mono', monospace; color: #8FD0FF">./</td></tr>
+<tr><td style="font-family: 'JetBrains Mono', monospace">Ctrl+Shift+→</td><td style="font-family: 'JetBrains Mono', monospace; color: #8FD0FF">Ctrl+Shift+←</td></tr>
+<tr><td style="font-family: 'JetBrains Mono', monospace">Anything else</td><td style="font-family: 'JetBrains Mono', monospace; color: #C9CED7">Repeat it</td></tr>
+</tbody>
+</table>
+</section>
+</div>
+
+<section aria-labelledby="try" style="background: #121419; border: 1px solid #262A33; border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px">
+<h2 id="try" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 600">Try your rules</h2>
+<span style="color: #9AA1AE; font-size: 13px">Type on Tetra here. Keys a rule changed show in blue.</span>
+</div>
+<label for="tryin" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Test typing</label>
+<textarea id="tryin" rows="3" style="min-height: 96px; box-sizing: border-box; padding: 12px; border-radius: 10px; border: 1px solid #2E333D; background: #0D0E11; color: #E8EAEE; font-family: 'JetBrains Mono', monospace; font-size: 15px; resize: vertical"></textarea>
+<div style="display: flex; gap: 18px; flex-wrap: wrap; color: #9AA1AE; font-size: 13px">
+<span>Same-finger pairs this session: <span style="color: #E8EAEE; font-family: 'JetBrains Mono', monospace">[COUNT]</span></span>
+<span>Rules used: <span style="color: #E8EAEE; font-family: 'JetBrains Mono', monospace">[COUNT]</span></span>
+</div>
+</section>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":940}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

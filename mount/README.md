@@ -6,14 +6,14 @@ We want Tetra's halves to stand almost upright beside you, so your forearms can 
 
 ## The puck
 
-![Back of the Tetra case with the puck](../tetra/images/tetra-design-back.png)
+![Back of the Tetra case with the puck](../images/tetra-design-back.png)
 
 - An aluminum disc, 35 mm across and 8 mm thick, held on the case by three M2.5 bolts.
 - A blind 3/8"-16 thread in the middle, with locating pin holes 9 mm either side. This is the ARRI pin-lock pattern that camera arms use, so the half can't twist loose.
 - Two sets of case threads, three bolt positions and two pin pairs give **24 angles, 15° apart**. The marks on the rim name each one, so both halves can be set to the same angle.
 - The arm's screw stops inside the puck and never enters the case.
 
-![How the puck's settings are read](../tetra/images/puck-settings.png)
+![How the puck's settings are read](../images/puck-settings.png)
 
 ## Desk arms
 

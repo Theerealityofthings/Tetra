@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tetra actuation and rapid trigger</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+body{margin:0;background:#0D0E11}
+a{color:#5BB8FF}a:hover{color:#8FD0FF}
+button{font-family:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid #5BB8FF;outline-offset:2px}
+input[type=range]{accent-color:#FF9F43;width:100%;height:28px}
+</style>
+</helmet>
+<div style="min-height: 940px; background: #0D0E11; color: #E8EAEE; font-family: Inter, system-ui, sans-serif; font-size: 14px; display: flex; flex-direction: column">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; padding: 14px 24px; border-bottom: 1px solid #262A33; background: #111318">
+<div style="display: flex; align-items: baseline; gap: 10px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px; letter-spacing: 0.5px">TIAL</span>
+<span style="color: #9AA1AE; font-size: 12px">Tetra Release 1 · Thee Reality of Things</span>
+</div>
+<div style="display: flex; gap: 6px; flex-wrap: wrap">
+<span style="min-height: 36px; display: flex; align-items: center; padding: 0 14px; border-radius: 8px; border: 1px solid #5BB8FF; background: #1C2633; font-size: 13px; font-weight: 500">1 · Gaming</span>
+<span style="min-height: 36px; display: flex; align-items: center; padding: 0 14px; border-radius: 8px; border: 1px solid #2A2E37; background: #15171C; color: #B9BFCA; font-size: 13px">2 · Typing</span>
+<span style="min-height: 36px; display: flex; align-items: center; padding: 0 14px; border-radius: 8px; border: 1px solid #2A2E37; background: #15171C; color: #B9BFCA; font-size: 13px">3 · Racing</span>
+<span style="min-height: 36px; display: flex; align-items: center; padding: 0 14px; border-radius: 8px; border: 1px solid #2A2E37; background: #15171C; color: #B9BFCA; font-size: 13px">4 · Mixed</span>
+</div>
+<div style="margin-left: auto; display: flex; align-items: center; gap: 18px; flex-wrap: wrap">
+<span style="display: flex; align-items: center; gap: 8px; color: #B9BFCA; font-size: 13px"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #4CC38A"></span>Connected · 8 kHz</span>
+<a href="Main.dc.html" style="font-size: 13px">Back to keymap</a>
+</div>
+</header>
+
+<div style="display: flex; flex-wrap: wrap; gap: 20px; padding: 24px 28px">
+<div style="flex: 999 1 620px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<div>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 600">Actuation and rapid trigger</h1>
+<p style="margin: 6px 0 0; color: #9AA1AE">Select keys, then set how deep they fire and how fast they reset. Brighter keys fire earlier.</p>
+</div>
+
+<section aria-label="Left half" style="background: #121419; border: 1px solid #262A33; border-radius: 14px; padding: 22px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: center">
+<div style="position: relative; width: 310px; height: 262px">
+<sc-for list="{{keys}}" as="k" hint-placeholder-count="18">
+<button onClick="{{k.pick}}" aria-label="{{k.aria}}" aria-pressed="{{k.on}}" style="position: absolute; left: {{k.x}}px; top: {{k.y}}px; width: {{k.w}}px; height: {{k.h}}px; box-sizing: border-box; border-radius: 8px; border: 2px solid {{k.bd}}; background: {{k.bg}}; color: #E8EAEE; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px"><span style="font-size: 13px; font-weight: 600">{{k.tap}}</span><span style="font-size: 10px; font-family: 'JetBrains Mono', monospace; color: #D7DCE4">{{k.val}}</span></button>
+</sc-for>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; min-width: 200px">
+<div style="font-weight: 600">{{count}} keys selected</div>
+<div style="display: flex; gap: 6px; flex-wrap: wrap">
+<button onClick="{{selMove}}" style="min-height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid #2E333D; background: #1A1D24; color: #E8EAEE; font-size: 13px">Movement keys</button>
+<button onClick="{{selAll}}" style="min-height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid #2E333D; background: #1A1D24; color: #E8EAEE; font-size: 13px">All keys</button>
+</div>
+<p style="margin: 0; color: #9AA1AE; font-size: 12px; max-width: 220px; line-height: 1.5">The left half carries a game alone. The right half follows the same settings when it is plugged in.</p>
+</div>
+</section>
+
+<section aria-label="Live key travel" style="background: #121419; border: 1px solid #262A33; border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px">
+<div style="font-weight: 600">Live travel · press a selected key to test</div>
+<div style="color: #9AA1AE; font-size: 12px; font-family: 'JetBrains Mono', monospace">0 mm top · 2.8 mm bottom-out</div>
+</div>
+<svg viewBox="0 0 700 220" role="img" aria-label="Key depth over time, with actuation and reset lines" style="width: 100%; height: auto; display: block">
+<rect x="40" y="20" width="650" height="180" fill="#0F1115" stroke="#262A33"></rect>
+<text x="32" y="24" fill="#9AA1AE" font-size="11" text-anchor="end" font-family="JetBrains Mono, monospace">0</text>
+<text x="32" y="204" fill="#9AA1AE" font-size="11" text-anchor="end" font-family="JetBrains Mono, monospace">2.8</text>
+<line x1="40" x2="690" y1="{{actY}}" y2="{{actY}}" stroke="#FF9F43" stroke-width="2" stroke-dasharray="6 5"></line>
+<text x="686" y="{{actLabelY}}" fill="#FFB067" font-size="12" text-anchor="end">Actuation {{act}} mm</text>
+<polyline points="40,20 110,20 150,60 185,150 215,178 260,182 290,140 315,160 350,182 395,120 430,60 460,30 520,20 560,20 600,110 640,178 690,182" fill="none" stroke="#5BB8FF" stroke-width="2.5"></polyline>
+<sc-if value="{{rtOn}}" hint-placeholder-val="{{ true }}">
+<circle cx="290" cy="140" r="5" fill="#E8EAEE"></circle>
+<circle cx="315" cy="160" r="5" fill="#FF9F43"></circle>
+<circle cx="400" cy="146" r="5" fill="#E8EAEE"></circle>
+<text x="412" y="150" fill="#E8EAEE" font-size="12">Reset after {{rel}} mm up</text>
+<circle cx="400" cy="170" r="5" fill="#FF9F43"></circle>
+<text x="412" y="174" fill="#FFB067" font-size="12">Fires again after {{press}} mm down</text>
+</sc-if>
+</svg>
+</section>
+</div>
+
+<aside aria-label="Settings for selected keys" style="flex: 1 1 320px; max-width: 380px; display: flex; flex-direction: column; gap: 16px">
+<div style="background: #121419; border: 1px solid #262A33; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<label for="act" style="display: flex; justify-content: space-between; font-weight: 600"><span>Actuation point</span><span style="font-family: 'JetBrains Mono', monospace; color: #FFB067">{{act}} mm</span></label>
+<input id="act" type="range" min="10" max="280" step="1" value="{{actRaw}}" onChange="{{setAct}}">
+<div style="display: flex; justify-content: space-between; color: #9AA1AE; font-size: 12px"><span>0.10 mm, hair trigger</span><span>2.80 mm, full press</span></div>
+</div>
+
+<div style="background: #121419; border: 1px solid #262A33; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="font-weight: 600">Rapid trigger</span>
+<button onClick="{{toggleRt}}" aria-pressed="{{rtOn}}" style="min-height: 32px; padding: 0 14px; border-radius: 999px; border: 0; background: {{rtBg}}; color: {{rtFg}}; font-size: 13px; font-weight: 600">{{rtLabel}}</button>
+</div>
+<sc-if value="{{rtOn}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<label for="press" style="display: flex; justify-content: space-between; color: #C9CED7"><span>Press sensitivity</span><span style="font-family: 'JetBrains Mono', monospace">{{press}} mm</span></label>
+<input id="press" type="range" min="1" max="100" step="1" value="{{pressRaw}}" onChange="{{setPress}}">
+<label for="rel" style="display: flex; justify-content: space-between; color: #C9CED7"><span>Release sensitivity</span><span style="font-family: 'JetBrains Mono', monospace">{{rel}} mm</span></label>
+<input id="rel" type="range" min="1" max="100" step="1" value="{{relRaw}}" onChange="{{setRel}}">
+<div style="display: flex; justify-content: space-between; color: #C9CED7"><span>Continuous (resets anywhere, even at the top)</span><span style="padding: 3px 10px; border-radius: 999px; background: #173226; color: #6FE0A8; font-size: 12px; font-weight: 600">On</span></div>
+</div>
+</sc-if>
+</div>
+
+<div style="background: #121419; border: 1px solid #262A33; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="font-weight: 600">Null bind A and D</span>
+<button onClick="{{toggleSocd}}" aria-pressed="{{socdOn}}" style="min-height: 32px; padding: 0 14px; border-radius: 999px; border: 0; background: {{socdBg}}; color: {{socdFg}}; font-size: 13px; font-weight: 600">{{socdLabel}}</button>
+</div>
+<p style="margin: 0; color: #C9CED7; font-size: 13px; line-height: 1.5">The last key pressed wins when both are held.</p>
+<div role="note" style="display: flex; gap: 10px; padding: 12px; border-radius: 10px; background: #2A1F14; border: 1px solid #5A3E22; color: #FFD2A8; font-size: 13px; line-height: 1.5">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFB067" stroke-width="2" stroke-linecap="round" style="flex: none; margin-top: 1px"><path d="M12 3 2 21h20L12 3z"></path><path d="M12 10v5"></path><path d="M12 18h.01"></path></svg>
+<span>Counter-Strike 2 kicks players from official matches when this is on. Allowed in Valorant. Check each game's rules.</span>
+</div>
+</div>
+</aside>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":940}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { sel: [1, 5, 6, 7], act: 40, press: 15, rel: 15, rt: true, socd: false, vals: {} }; }
+  renderVals() {
+    const s = this.state;
+    const labels = ['Q','W','E','R','T','A','S','D','F','G','Z','X','C','V','B','Ctrl','Space','Shift'];
+    const colX = [0, 57, 121, 185, 249], colW = [51, 58, 58, 58, 58], stag = [20, 6, 0, 6, 14];
+    const thumbs = [{ x: 132, y: 204 }, { x: 192, y: 210 }, { x: 252, y: 214 }];
+    const geo = [];
+    for (let r = 0; r < 3; r++) for (let c = 0; c < 5; c++) geo.push({ x: colX[c], y: stag[c] + r * 57, w: colW[c] });
+    thumbs.forEach(t => geo.push({ x: t.x, y: t.y, w: 51 }));
+    const base = { 1: 40, 5: 40, 6: 40, 7: 40, 16: 60 };
+    const valOf = i => s.vals[i] ?? (s.sel.includes(i) ? s.act : (base[i] ?? 120));
+    const keys = labels.map((tap, i) => {
+      const v = valOf(i), on = s.sel.includes(i);
+      const glow = Math.round(18 + (1 - v / 280) * 50);
+      return { tap, x: geo[i].x, y: geo[i].y, w: geo[i].w, h: 51, on,
+        val: (v / 100).toFixed(2), bg: 'hsl(208, 45%, ' + Math.round(glow * 0.42) + '%)', bd: on ? '#5BB8FF' : '#30353F',
+        aria: tap + ', actuation ' + (v / 100).toFixed(2) + ' millimetres' + (on ? ', selected' : ''),
+        pick: () => this.setState({ sel: on ? s.sel.filter(x => x !== i) : s.sel.concat([i]) }) };
+    });
+    const freeze = () => { const vals = Object.assign({}, s.vals); labels.forEach((_, i) => { if (!s.sel.includes(i)) vals[i] = valOf(i); }); return vals; };
+    const actY = 20 + (s.act / 280) * 180;
+    return { keys, count: s.sel.length,
+      selMove: () => this.setState({ sel: [1, 5, 6, 7], vals: freeze() }),
+      selAll: () => this.setState({ sel: labels.map((_, i) => i), vals: {} }),
+      act: (s.act / 100).toFixed(2), actRaw: s.act, actY, actLabelY: actY - 8,
+      setAct: e => { const vals = Object.assign({}, freeze()); s.sel.forEach(i => delete vals[i]); this.setState({ act: Number(e.target.value), vals }); },
+      press: (s.press / 100).toFixed(2), pressRaw: s.press, setPress: e => this.setState({ press: Number(e.target.value) }),
+      rel: (s.rel / 100).toFixed(2), relRaw: s.rel, setRel: e => this.setState({ rel: Number(e.target.value) }),
+      rtOn: s.rt, rtLabel: s.rt ? 'On' : 'Off', rtBg: s.rt ? '#173226' : '#262A33', rtFg: s.rt ? '#6FE0A8' : '#C9CED7',
+      toggleRt: () => this.setState({ rt: !s.rt }),
+      socdOn: s.socd, socdLabel: s.socd ? 'On' : 'Off', socdBg: s.socd ? '#3A2A14' : '#262A33', socdFg: s.socd ? '#FFB067' : '#C9CED7',
+      toggleSocd: () => this.setState({ socd: !s.socd }) };
+  }
+}
+</script>
+</body>
+</html>
