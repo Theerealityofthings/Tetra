@@ -12,7 +12,7 @@ A small split keyboard with magnetic switches, meant to be fast enough for gamin
 
 | | Plan | How sure |
 |---|---|---|
-| Keys | 19 per half: 16 for the fingers, 3 for the thumb | Follows from the layout search; final once Troter is |
+| Keys | 19 per half: 16 for the fingers, 3 for the thumb | Follows from the layout search; final once the layout is |
 | Key arrangement | Row stagger: top and bottom rows shifted half a key toward the pinky | Best or close to best in our stagger tests |
 | Key size | 17 × 15 mm, pinky and thumb keys 15 × 15 mm, 0.25 mm between caps | Decided |
 | Switch | Kailh Star Magnetic Mini, low profile, 2.8 mm travel | Decided; no sample measured yet |
@@ -27,7 +27,7 @@ A small split keyboard with magnetic switches, meant to be fast enough for gamin
 
 ![The 19 keys on each half](images/key-plan.png)
 
-Because the top and bottom rows sit half a key over, each of their keys lies between two fingers. Either one can press it. That is called alternate fingering, and Troter is designed around it: if one finger would have to press twice in a row, its neighbor can take one of the keys.
+Because the top and bottom rows sit half a key over, each of their keys lies between two fingers. Either one can press it. That is called alternate fingering, and the layout we are making for Tetra is built around it: if one finger would have to press twice in a row, its neighbor can take one of the keys.
 
 The three thumb keys sit in a straight row directly under the bottom row.
 
