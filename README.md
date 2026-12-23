@@ -2,7 +2,7 @@
 
 *Part of [Thee Reality of Things](https://github.com/Theerealityofthings). Nothing here is for sale or built yet.*
 
-A small split keyboard with magnetic switches, meant to be fast enough for gaming and gentle enough for typing all day. The aim is a keyboard that keeps you connected to the rest of the world without wearing out your hands. The name comes from its four-sided keys.
+A small split keyboard with magnetic switches, meant to be fast enough for gaming and gentle enough for typing all day. It's part of a larger goal: connecting people with the rest of the world, and using technology in a way that promotes health. The name comes from its four-sided keys.
 
 **Status: designed, not built.** Circuit boards and a case exist as files. They were drawn for an older key plan and have to be redrawn. Nobody has typed on a Tetra.
 
