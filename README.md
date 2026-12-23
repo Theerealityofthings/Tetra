@@ -1,6 +1,6 @@
 # Tetra
 
-A small split keyboard with magnetic switches, meant to be fast enough for gaming and gentle enough for typing all day.
+A small split keyboard with magnetic switches, meant to be fast enough for gaming and gentle enough for typing all day. The name comes from its four-sided keys.
 
 **Status: designed, not built.** Circuit boards and a case exist as files. They were drawn for an older key plan and have to be redrawn. Nobody has typed on a Tetra.
 
@@ -99,7 +99,7 @@ These are estimates from the case drawing. A battery next to machined metal and 
 | [`hardware/generators/`](hardware/generators/) | The Python code that draws and routes the boards |
 | [`firmware/`](firmware/README.md) | Scan driver drafts for the open-source libhmk firmware |
 | [`docs/`](docs/README.md) | Design notes for every version, thumb research, order steps |
-| [`geminal/`](geminal/README.md) | A side study: octagonal keys that mix both kinds of stagger |
+| [`geminal/`](geminal/README.md) | The first study for Geminal, a later keyboard with six- or eight-sided keys |
 | [`earlier-boards/`](earlier-boards/README.md) | Where it started: mechanical switches, a thumbstick, a touchpad |
 
 Please have someone qualified check these files before ordering or building from them. They have passed software checks only.
