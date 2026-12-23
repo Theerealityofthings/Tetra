@@ -1,0 +1,11 @@
+(footprint "SW_SMD_TS-1088_3.9x3.0mm"
+  (layer "B.Cu")
+  (uuid "10db92b2-1657-520f-b088-8a37ed466d1e")
+  (at 0 0)
+  (property "Reference" "REF**" (at 0 -1.6 0) (layer "B.Fab") (uuid "5b8caa5f-7eed-55b7-95e5-df7f487cff44") (effects (font (size 0.8 0.8) (thickness 0.12)) (justify mirror)))
+  (property "Value" "SW_SMD_TS-1088_3.9x3.0mm" (at 0 1.6 0) (layer "B.Fab") (hide yes) (uuid "0ec1b471-a366-5eb8-8ec2-54c72f7a7094") (effects (font (size 0.8 0.8) (thickness 0.12)) (justify mirror)))
+  (attr smd)
+  (fp_rect (start -1.2 -1.5) (end 1.2 1.5) (stroke (width 0.12) (type solid)) (fill none) (layer "B.SilkS") (uuid "e95b2984-5a12-5b27-a648-0461bd02dfcc"))
+  (pad "1" smd roundrect (at -2.225 0) (size 1.2 1.6) (layers "B.Cu" "B.Paste" "B.Mask") (roundrect_rratio 0.25) (uuid "4e9d0f39-c8d1-50b0-ab40-b39c017c4b76"))
+  (pad "2" smd roundrect (at 2.225 0) (size 1.2 1.6) (layers "B.Cu" "B.Paste" "B.Mask") (roundrect_rratio 0.25) (uuid "74f18816-90bd-5ba8-abe4-6d38fc6c86d1"))
+)

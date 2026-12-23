@@ -1,0 +1,13 @@
+(footprint "RC_0805_Hand"
+  (version 20240108) (generator "pcbnew") (generator_version "8.0")
+  (layer "F.Cu")
+  (property "Reference" "REF**" (at 0 -1.6 0) (layer "F.Fab") (uuid "624ae82a-c9ee-5cb7-a098-4179f08160fd") (effects (font (size 1 1) (thickness 0.15))))
+  (property "Value" "RC_0805_Hand" (at 0 1.6 0) (layer "F.Fab") (uuid "9f301a37-5067-519c-a385-72e05c58f765") (effects (font (size 1 1) (thickness 0.15))))
+  (property "Footprint" "keeb:RC_0805_Hand" (at 0 0 0) (layer "F.Fab") (hide yes) (uuid "7964a13f-174e-522a-be9b-dd20a8bb6e40") (effects (font (size 1 1) (thickness 0.15))))
+  (property "Datasheet" "" (at 0 0 0) (layer "F.Fab") (hide yes) (uuid "5abe7605-7768-52a6-ac7b-0ca9ccec4d22") (effects (font (size 1 1) (thickness 0.15))))
+  (property "Description" "" (at 0 0 0) (layer "F.Fab") (hide yes) (uuid "9561b225-77c7-557b-b56d-dbe2c410073f") (effects (font (size 1 1) (thickness 0.15))))
+  (attr smd)
+  (fp_rect (start -1.9 -1) (end 1.9 1) (stroke (width 0.1) (type solid)) (fill none) (layer "F.SilkS") (uuid "be1131ba-7527-5853-bbaa-9e68b4c53ee2"))
+  (pad "1" smd rect (at -0.95 0) (size 1 1.4) (layers "F.Cu" "F.Paste" "F.Mask") (uuid "a7b78e1c-f1e2-5c1d-b053-0212ff4404d0"))
+  (pad "2" smd rect (at 0.95 0) (size 1 1.4) (layers "F.Cu" "F.Paste" "F.Mask") (uuid "3e5c9ddc-4951-5fb9-bdc7-c13ebbe1d9f9"))
+)

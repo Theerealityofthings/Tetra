@@ -1,0 +1,125 @@
+diff --git a/src/hardware/at32f405xx/analog.c b/src/hardware/at32f405xx/analog.c
+index 82ef7fd..871a252 100644
+--- a/src/hardware/at32f405xx/analog.c
++++ b/src/hardware/at32f405xx/analog.c
+@@ -83,6 +83,36 @@ _Static_assert(M_ARRAY_SIZE(mux_scan_order) >= 1 &&
+ #define MUX_SCAN_LENGTH (1U << ADC_NUM_MUX_SELECT_PINS)
+ #define MUX_SCAN_CHANNEL(i) ((uint8_t)(i))
+ #endif
++
++#if defined(ADC_MUX_SELECT_PINS_B)
++// Optional: a second group of multiplexer select pins. The first half of the
++// multiplexer inputs is switched by the main select pins, the second half by
++// this group (for example the two halves of a split keyboard).
++static gpio_type *mux_select_ports_b[] = ADC_MUX_SELECT_PORTS_B;
++static const uint16_t mux_select_pins_b[] = ADC_MUX_SELECT_PINS_B;
++
++_Static_assert(M_ARRAY_SIZE(mux_select_ports_b) == ADC_NUM_MUX_SELECT_PINS &&
++                   M_ARRAY_SIZE(mux_select_pins_b) == ADC_NUM_MUX_SELECT_PINS,
++               "Invalid number of second-group multiplexer select pins");
++#if defined(ADC_MUX_SPLIT_SCAN)
++// With ADC_MUX_SPLIT_SCAN each group is switched as soon as its own inputs
++// have been converted, so it settles while the other group is converted and
++// ADC_SAMPLE_DELAY only has to cover the remainder. This relies on the DMA
++// half-transfer interrupt, so the conversion sequence must be exactly the two
++// equal halves.
++_Static_assert(ADC_NUM_RAW_INPUTS == 0 && (ADC_NUM_MUX_INPUTS % 2) == 0,
++               "ADC_MUX_SPLIT_SCAN needs an even number of multiplexer inputs "
++               "and no raw inputs");
++#define MUX_GROUP_B_FIRST (ADC_NUM_MUX_INPUTS / 2)
++#endif
++#endif
++
++// Drive one group of select pins to a multiplexer channel
++static inline void mux_select_write(gpio_type *const *ports,
++                                    const uint16_t *pins, uint8_t channel) {
++  for (uint32_t i = 0; i < ADC_NUM_MUX_SELECT_PINS; i++)
++    gpio_bits_write(ports[i], pins[i], (confirm_state)((channel >> i) & 1));
++}
+ #endif
+ 
+ #if ADC_NUM_RAW_INPUTS > 0
+@@ -161,6 +191,19 @@ void analog_init(void) {
+     gpio_bits_write(mux_select_ports[i], mux_select_pins[i],
+                     (confirm_state)((MUX_SCAN_CHANNEL(0) >> i) & 1));
+   }
++
++#if defined(ADC_MUX_SELECT_PINS_B)
++  // Initialize the second group of multiplexer select pins the same way
++  for (uint32_t i = 0; i < ADC_NUM_MUX_SELECT_PINS; i++) {
++    gpio_default_para_init(&gpio_init_struct);
++    gpio_init_struct.gpio_pins = mux_select_pins_b[i];
++    gpio_init_struct.gpio_mode = GPIO_MODE_OUTPUT;
++    gpio_init_struct.gpio_pull = GPIO_PULL_NONE;
++    gpio_init_struct.gpio_drive_strength = GPIO_DRIVE_STRENGTH_STRONGER;
++    gpio_init(mux_select_ports_b[i], &gpio_init_struct);
++  }
++  mux_select_write(mux_select_ports_b, mux_select_pins_b, MUX_SCAN_CHANNEL(0));
++#endif
+ #endif
+ 
+ #if ADC_NUM_RAW_INPUTS > 0
+@@ -201,6 +244,10 @@ void analog_init(void) {
+   dmamux_init(DMA1MUX_CHANNEL1, DMAMUX_DMAREQ_ID_ADC1);
+   // Enable DMA transfer complete interrupt
+   dma_interrupt_enable(DMA1_CHANNEL1, DMA_FDT_INT, TRUE);
++#if defined(MUX_GROUP_B_FIRST)
++  // The first group's inputs are complete at the half-transfer point
++  dma_interrupt_enable(DMA1_CHANNEL1, DMA_HDT_INT, TRUE);
++#endif
+ 
+   // Enable ADC DMA mode
+   adc_dma_mode_enable(ADC1, TRUE);
+@@ -255,12 +302,36 @@ void DMA1_Channel1_IRQHandler(void) {
+   const uint8_t current_mux_channel = MUX_SCAN_CHANNEL(scan_index);
+ #endif
+ 
++#if defined(MUX_GROUP_B_FIRST)
++  if (dma_interrupt_flag_get(DMA1_HDT1_FLAG) == SET) {
++    // Clear the DMA half transfer flag
++    dma_flag_clear(DMA1_HDT1_FLAG);
++
++    // The first group's inputs have been converted
++    for (uint32_t i = 0; i < MUX_GROUP_B_FIRST; i++) {
++      const uint16_t key = mux_input_matrix[current_mux_channel][i];
++      if (key)
++        adc_values[key - 1] = adc_buffer[i];
++    }
++    // Move the first group to the next channel of the scan now; it settles
++    // while the second group is being converted
++    mux_select_write(
++        mux_select_ports, mux_select_pins,
++        MUX_SCAN_CHANNEL((uint8_t)((scan_index + 1U) % MUX_SCAN_LENGTH)));
++  }
++#endif
++
+   if (dma_interrupt_flag_get(DMA1_FDT1_FLAG) == SET) {
+     // Clear the DMA transfer complete flag
+     dma_flag_clear(DMA1_FDT1_FLAG);
+ 
+ #if ADC_NUM_MUX_INPUTS > 0
++#if defined(MUX_GROUP_B_FIRST)
++    // Only the second group's inputs are left to store
++    for (uint32_t i = MUX_GROUP_B_FIRST; i < ADC_NUM_MUX_INPUTS; i++) {
++#else
+     for (uint32_t i = 0; i < ADC_NUM_MUX_INPUTS; i++) {
++#endif
+       const uint16_t key = mux_input_matrix[current_mux_channel][i];
+       if (key)
+         adc_values[key - 1] = adc_buffer[i];
+@@ -283,9 +354,12 @@ void DMA1_Channel1_IRQHandler(void) {
+ 
+     // Set the multiplexer select pins for the next channel of the scan
+     const uint8_t next_mux_channel = MUX_SCAN_CHANNEL(scan_index);
+-    for (uint32_t i = 0; i < ADC_NUM_MUX_SELECT_PINS; i++)
+-      gpio_bits_write(mux_select_ports[i], mux_select_pins[i],
+-                      (confirm_state)((next_mux_channel >> i) & 1));
++#if !defined(MUX_GROUP_B_FIRST)
++    mux_select_write(mux_select_ports, mux_select_pins, next_mux_channel);
++#endif
++#if defined(ADC_MUX_SELECT_PINS_B)
++    mux_select_write(mux_select_ports_b, mux_select_pins_b, next_mux_channel);
++#endif
+ 
+     // Delay to allow the multiplexer outputs to settle
+     tmr_counter_enable(TMR6, TRUE);

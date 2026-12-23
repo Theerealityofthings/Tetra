@@ -1,0 +1,414 @@
+diff --git a/src/hardware/at32f405xx/analog.c b/src/hardware/at32f405xx/analog.c
+index 871a252..d8257a3 100644
+--- a/src/hardware/at32f405xx/analog.c
++++ b/src/hardware/at32f405xx/analog.c
+@@ -134,6 +134,281 @@ static adc_base_config_type adc_base_struct;
+ static dma_init_type dma_init_struct;
+ static gpio_init_type gpio_init_struct;
+ 
++#if defined(ADC_MUX_TIMER_SCAN)
++//--------------------------------------------------------------------+
++// Timer-driven scan (optional)
++//--------------------------------------------------------------------+
++// With ADC_MUX_TIMER_SCAN the scan is run by hardware instead of interrupts.
++// TMR1 counts one multiplexer step per period:
++//  - its overflow starts the ADC conversion sequence (TRGOUT),
++//  - as soon as the inputs of a group of select pins have been sampled, a
++//    compare event makes a DMA channel write the group's next state to the
++//    GPIO set/clear register, so the group settles until it is sampled again,
++//  - the ADC results are stored by DMA in one buffer that holds a whole scan.
++// No interrupt runs during the scan. `analog_read()` reads the buffer, and
++// `analog_task()` checks that the DMA channels are still in step with each
++// other.
++//
++// TMR1 and DMA1 channels 2 to 5 must not be used elsewhere. TMR1 is assumed
++// to count the same clock the ADC divider is fed with (HCLK).
++
++_Static_assert(ADC_NUM_MUX_INPUTS >= 2 && ADC_NUM_RAW_INPUTS == 0,
++               "ADC_MUX_TIMER_SCAN needs multiplexer inputs and no raw inputs");
++#if defined(ADC_MUX_SELECT_PINS_B) && !defined(ADC_MUX_SPLIT_SCAN)
++#error "ADC_MUX_TIMER_SCAN with a second select group needs ADC_MUX_SPLIT_SCAN"
++#endif
++
++#if !defined(ADC_MUX_TIMER_SCAN_SETTLE_NS)
++// Shortest time, in nanoseconds, between a group's select lines moving and
++// the first of its inputs being sampled
++#define ADC_MUX_TIMER_SCAN_SETTLE_NS 4600
++#endif
++
++#if !defined(ADC_MUX_TIMER_SCAN_GUARD_NS)
++// Margin, in nanoseconds, between the calculated end of a group's last sample
++// and its select lines moving. It has to cover the delay between the timer
++// overflow and the start of sampling.
++#define ADC_MUX_TIMER_SCAN_GUARD_NS 300
++#endif
++
++_Static_assert(ADC_MUX_TIMER_SCAN_SETTLE_NS <= 200000 &&
++                   ADC_MUX_TIMER_SCAN_GUARD_NS <= 2000,
++               "ADC_MUX_TIMER_SCAN timing does not fit the 16-bit timer");
++
++// Number of results in one scan
++#define TIMER_SCAN_LENGTH (MUX_SCAN_LENGTH * ADC_NUM_MUX_INPUTS)
++// Nanoseconds to timer counts, rounded up
++#define TIMER_SCAN_NS(ns)                                                      \
++  ((uint32_t)(((uint64_t)(ns) * (F_CPU / 1000000U) + 999U) / 1000U))
++// Timer counts in half an ADC clock cycle (ADC clock = HCLK / 8, see
++// `adc_clock_div_set()` in `analog_init()`)
++#define TIMER_SCAN_HALF_CYCLE 4U
++// At most this many DMA writes per step (one per port of each select group)
++#define TIMER_SCAN_MAX_WRITES 4U
++// `analog_task()` does not judge a write this close to its timer count
++#define TIMER_SCAN_CHECK_MARGIN 100U
++// Reading of a released key, used if the scan cannot be started
++#if defined(MATRIX_INVERT_ADC_VALUES)
++#define TIMER_SCAN_RELEASED ADC_MAX_VALUE
++#else
++#define TIMER_SCAN_RELEASED 0
++#endif
++
++_Static_assert(TIMER_SCAN_LENGTH <= 255, "Too many results in one scan");
++
++// Sample time of each `adc_sampletime_select_type`, in half ADC clock cycles
++static const uint16_t sample_half_cycles[] = {3, 15, 27, 57, 83, 111, 143, 479};
++
++// DMA channel, DMA request and timer channel of each write
++static dma_channel_type *const write_dma[TIMER_SCAN_MAX_WRITES] = {
++    DMA1_CHANNEL2, DMA1_CHANNEL3, DMA1_CHANNEL4, DMA1_CHANNEL5};
++static dmamux_channel_type *const write_dmamux[TIMER_SCAN_MAX_WRITES] = {
++    DMA1MUX_CHANNEL2, DMA1MUX_CHANNEL3, DMA1MUX_CHANNEL4, DMA1MUX_CHANNEL5};
++static const dmamux_requst_id_sel_type write_request_id[TIMER_SCAN_MAX_WRITES] =
++    {DMAMUX_DMAREQ_ID_TMR1_CH1, DMAMUX_DMAREQ_ID_TMR1_CH2,
++     DMAMUX_DMAREQ_ID_TMR1_CH3, DMAMUX_DMAREQ_ID_TMR1_CH4};
++static const tmr_channel_select_type write_tmr_channel[TIMER_SCAN_MAX_WRITES] =
++    {TMR_SELECT_CHANNEL_1, TMR_SELECT_CHANNEL_2, TMR_SELECT_CHANNEL_3,
++     TMR_SELECT_CHANNEL_4};
++static const tmr_dma_request_type write_tmr_request[TIMER_SCAN_MAX_WRITES] = {
++    TMR_C1_DMA_REQUEST, TMR_C2_DMA_REQUEST, TMR_C3_DMA_REQUEST,
++    TMR_C4_DMA_REQUEST};
++
++// Number of writes in use
++static uint32_t num_writes;
++// GPIO port each write goes to
++static gpio_type *write_port[TIMER_SCAN_MAX_WRITES];
++// Timer count at which each write is made
++static uint32_t write_count[TIMER_SCAN_MAX_WRITES];
++// Value written to the port's set/clear register in each step of the scan:
++// the state of the group's pins for the next step
++static uint32_t write_words[TIMER_SCAN_MAX_WRITES][MUX_SCAN_LENGTH];
++
++// Timer counts in one multiplexer step
++static uint32_t scan_period;
++// Timer counts in one conversion
++static uint32_t scan_conversion;
++// Whether the scan is running. It is false if no complete scan arrived after
++// the scan was started; every key then reads as released.
++static bool scan_running;
++// Number of times `analog_task()` found the scan out of step and restarted it
++__attribute__((used)) static volatile uint32_t scan_restarts;
++// Results of one scan, stored by DMA: `ADC_NUM_MUX_INPUTS` per step. The last
++// entry is never written and is read for keys without an input.
++__attribute__((aligned(8))) static volatile uint16_t
++    scan_buffer[TIMER_SCAN_LENGTH + 1];
++// Position in `scan_buffer` of the result of each key
++static uint8_t key_slot[NUM_KEYS];
++
++// Wait for longer than one multiplexer step, which is longer than a conversion
++// sequence and than the settling time. An iteration takes several timer counts.
++static void timer_scan_wait(void) {
++  for (volatile uint32_t i = 0; i < scan_period; i++)
++    ;
++}
++
++// Add the DMA writes that move one group of select pins `count` timer counts
++// after the overflow: one write for each port the group has pins on
++static void timer_scan_add_group(gpio_type *const *ports, const uint16_t *pins,
++                                 uint32_t count) {
++  const uint32_t first_write = num_writes;
++
++  for (uint32_t i = 0; i < ADC_NUM_MUX_SELECT_PINS; i++) {
++    uint32_t w = first_write;
++    while (w < num_writes && write_port[w] != ports[i])
++      w++;
++    if (w == num_writes) {
++      // Not supported: the select pins are spread over more ports than there
++      // are writes. Stop here.
++      while (num_writes == TIMER_SCAN_MAX_WRITES)
++        ;
++      write_port[w] = ports[i];
++      write_count[w] = count;
++      num_writes++;
++    }
++
++    for (uint32_t step = 0; step < MUX_SCAN_LENGTH; step++) {
++      const uint8_t next_mux_channel =
++          MUX_SCAN_CHANNEL((step + 1U) % MUX_SCAN_LENGTH);
++      // Low half of the register sets a pin, high half clears it
++      write_words[w][step] |= ((next_mux_channel >> i) & 1)
++                                  ? (uint32_t)pins[i]
++                                  : (uint32_t)pins[i] << 16;
++    }
++  }
++}
++
++// Work out the timing, the DMA writes and the buffer positions, and set up the
++// timer. The timer is not started.
++static void timer_scan_config(void) {
++  const uint32_t sample =
++      sample_half_cycles[ADC_NUM_SAMPLE_CYCLES] * TIMER_SCAN_HALF_CYCLE;
++  const uint32_t conversion = sample + 25U * TIMER_SCAN_HALF_CYCLE;
++  scan_conversion = conversion;
++  const uint32_t guard = TIMER_SCAN_NS(ADC_MUX_TIMER_SCAN_GUARD_NS);
++  const uint32_t settle = TIMER_SCAN_NS(ADC_MUX_TIMER_SCAN_SETTLE_NS);
++
++  // A group moves when its last input has been sampled, and has to be settled
++  // when its first input is sampled in the next step
++#if defined(MUX_GROUP_B_FIRST)
++  const uint32_t move_a =
++      (MUX_GROUP_B_FIRST - 1U) * conversion + sample + guard;
++  const uint32_t move_b =
++      (ADC_NUM_MUX_INPUTS - 1U) * conversion + sample + guard;
++  timer_scan_add_group(mux_select_ports, mux_select_pins, move_a);
++  timer_scan_add_group(mux_select_ports_b, mux_select_pins_b, move_b);
++  scan_period = move_a + settle;
++  if (scan_period + MUX_GROUP_B_FIRST * conversion < move_b + settle)
++    scan_period = move_b + settle - MUX_GROUP_B_FIRST * conversion;
++#else
++  const uint32_t move_a =
++      (ADC_NUM_MUX_INPUTS - 1U) * conversion + sample + guard;
++  timer_scan_add_group(mux_select_ports, mux_select_pins, move_a);
++  scan_period = move_a + settle;
++#endif
++  // The conversion sequence has to be over before the next one is started
++  if (scan_period < ADC_NUM_MUX_INPUTS * conversion + 2U * guard)
++    scan_period = ADC_NUM_MUX_INPUTS * conversion + 2U * guard;
++
++  // Position of each key in the buffer
++  for (uint32_t i = 0; i < NUM_KEYS; i++)
++    key_slot[i] = TIMER_SCAN_LENGTH;
++  for (uint32_t step = 0; step < MUX_SCAN_LENGTH; step++) {
++    for (uint32_t i = 0; i < ADC_NUM_MUX_INPUTS; i++) {
++      const uint16_t key = mux_input_matrix[MUX_SCAN_CHANNEL(step)][i];
++      if (key)
++        key_slot[key - 1] = (uint8_t)(step * ADC_NUM_MUX_INPUTS + i);
++    }
++  }
++
++  // Initialize the timer peripheral. `tmr_base_init()` generates an overflow
++  // event, so the overflow is routed to TRGOUT only afterwards.
++  crm_periph_clock_enable(CRM_TMR1_PERIPH_CLOCK, TRUE);
++  tmr_base_init(TMR1, scan_period - 1U, 0);
++  tmr_cnt_dir_set(TMR1, TMR_COUNT_UP);
++  tmr_channel_dma_select(TMR1, TMR_DMA_REQUEST_BY_CHANNEL);
++  for (uint32_t w = 0; w < num_writes; w++)
++    tmr_channel_value_set(TMR1, write_tmr_channel[w], write_count[w]);
++  tmr_primary_mode_select(TMR1, TMR_PRIMARY_SEL_OVERFLOW);
++}
++
++// Start the scan from its first step, or restart it. Returns whether a first
++// complete scan arrived.
++static bool timer_scan_start(void) {
++  // Stop the timer and let a conversion sequence that is under way finish
++  tmr_counter_enable(TMR1, FALSE);
++  timer_scan_wait();
++
++  // ADC results go to the scan buffer
++  dma_reset(DMA1_CHANNEL1);
++  dma_default_para_init(&dma_init_struct);
++  dma_init_struct.buffer_size = TIMER_SCAN_LENGTH;
++  dma_init_struct.direction = DMA_DIR_PERIPHERAL_TO_MEMORY;
++  dma_init_struct.memory_base_addr = (uint32_t)scan_buffer;
++  dma_init_struct.memory_data_width = DMA_MEMORY_DATA_WIDTH_HALFWORD;
++  dma_init_struct.memory_inc_enable = TRUE;
++  dma_init_struct.peripheral_base_addr = (uint32_t)&ADC1->odt;
++  dma_init_struct.peripheral_data_width = DMA_PERIPHERAL_DATA_WIDTH_HALFWORD;
++  dma_init_struct.peripheral_inc_enable = FALSE;
++  dma_init_struct.priority = DMA_PRIORITY_HIGH;
++  dma_init_struct.loop_mode_enable = TRUE;
++  dma_init(DMA1_CHANNEL1, &dma_init_struct);
++  dmamux_init(DMA1MUX_CHANNEL1, DMAMUX_DMAREQ_ID_ADC1);
++  // Discard a result that was left unread
++  (void)adc_ordinary_conversion_data_get(ADC1);
++
++  // Select states go from the tables to the GPIO set/clear registers
++  for (uint32_t w = 0; w < num_writes; w++) {
++    tmr_dma_request_enable(TMR1, write_tmr_request[w], FALSE);
++    dma_reset(write_dma[w]);
++    dma_default_para_init(&dma_init_struct);
++    dma_init_struct.buffer_size = MUX_SCAN_LENGTH;
++    dma_init_struct.direction = DMA_DIR_MEMORY_TO_PERIPHERAL;
++    dma_init_struct.memory_base_addr = (uint32_t)write_words[w];
++    dma_init_struct.memory_data_width = DMA_MEMORY_DATA_WIDTH_WORD;
++    dma_init_struct.memory_inc_enable = TRUE;
++    dma_init_struct.peripheral_base_addr = (uint32_t)&write_port[w]->scr;
++    dma_init_struct.peripheral_data_width = DMA_PERIPHERAL_DATA_WIDTH_WORD;
++    dma_init_struct.peripheral_inc_enable = FALSE;
++    dma_init_struct.priority = DMA_PRIORITY_HIGH;
++    dma_init_struct.loop_mode_enable = TRUE;
++    dma_init(write_dma[w], &dma_init_struct);
++    dmamux_init(write_dmamux[w], write_request_id[w]);
++  }
++
++  // Select the first channel of the scan and let the outputs settle
++  mux_select_write(mux_select_ports, mux_select_pins, MUX_SCAN_CHANNEL(0));
++#if defined(ADC_MUX_SELECT_PINS_B)
++  mux_select_write(mux_select_ports_b, mux_select_pins_b, MUX_SCAN_CHANNEL(0));
++#endif
++  timer_scan_wait();
++
++  // Start the counter just below the overflow, above every compare value, so
++  // that the first event is the start of a conversion sequence
++  tmr_counter_value_set(TMR1, scan_period - 2U);
++  tmr_flag_clear(TMR1, TMR_OVF_FLAG | TMR_C1_FLAG | TMR_C2_FLAG | TMR_C3_FLAG |
++                           TMR_C4_FLAG);
++  for (uint32_t w = 0; w < num_writes; w++) {
++    tmr_dma_request_enable(TMR1, write_tmr_request[w], TRUE);
++    dma_channel_enable(write_dma[w], TRUE);
++  }
++  dma_channel_enable(DMA1_CHANNEL1, TRUE);
++  tmr_counter_enable(TMR1, TRUE);
++
++  // Wait for the first complete scan, but not forever
++  for (uint32_t i = 0; i < F_CPU / 64U; i++) {
++    if (dma_flag_get(DMA1_FDT1_FLAG) == SET)
++      return true;
++  }
++
++  // No scan arrived. Stop, and let every key read as released.
++  tmr_counter_enable(TMR1, FALSE);
++  dma_channel_enable(DMA1_CHANNEL1, FALSE);
++  for (uint32_t i = 0; i < TIMER_SCAN_LENGTH; i++)
++    scan_buffer[i] = TIMER_SCAN_RELEASED;
++  return false;
++}
++#else
+ // Set to true when `adc_values` is filled for the first time
+ static volatile bool adc_initialized = false;
+ // Buffer for DMA transfer
+@@ -141,6 +416,7 @@ __attribute__((aligned(8))) static volatile uint16_t
+     adc_buffer[ADC_NUM_MUX_INPUTS + ADC_NUM_RAW_INPUTS];
+ // ADC values for each key
+ static volatile uint16_t adc_values[NUM_KEYS];
++#endif
+ 
+ void analog_init(void) {
+   // Enable peripheral clocks
+@@ -221,6 +497,13 @@ void analog_init(void) {
+   }
+ #endif
+ 
++#if defined(ADC_MUX_TIMER_SCAN)
++  // The scan timer starts each conversion sequence
++  adc_ordinary_conversion_trigger_set(ADC1, ADC12_ORDINARY_TRIG_TMR1TRGOUT,
++                                      TRUE);
++  dmamux_enable(DMA1, TRUE);
++  timer_scan_config();
++#else
+   // Configure the ADC trigger source as software
+   adc_ordinary_conversion_trigger_set(ADC1, ADC12_ORDINARY_TRIG_SOFTWARE, TRUE);
+ 
+@@ -247,11 +530,13 @@ void analog_init(void) {
+ #if defined(MUX_GROUP_B_FIRST)
+   // The first group's inputs are complete at the half-transfer point
+   dma_interrupt_enable(DMA1_CHANNEL1, DMA_HDT_INT, TRUE);
++#endif
+ #endif
+ 
+   // Enable ADC DMA mode
+   adc_dma_mode_enable(ADC1, TRUE);
+ 
++#if !defined(ADC_MUX_TIMER_SCAN)
+ #if ADC_NUM_MUX_INPUTS > 0
+   // Initialize the timer peripheral
+   tmr_base_init(TMR6, (F_CPU / 1000000) * ADC_SAMPLE_DELAY - 1, 0);
+@@ -264,6 +549,7 @@ void analog_init(void) {
+   nvic_irq_enable(DMA1_Channel1_IRQn, 0, 0);
+ #if ADC_NUM_MUX_INPUTS > 0
+   nvic_irq_enable(TMR6_GLOBAL_IRQn, 0, 0);
++#endif
+ #endif
+ 
+   // Enable the ADC peripheral
+@@ -277,6 +563,10 @@ void analog_init(void) {
+   while (adc_calibration_status_get(ADC1) == SET)
+     ;
+ 
++#if defined(ADC_MUX_TIMER_SCAN)
++  // Start the scan and wait for the ADC values to be initialized
++  scan_running = timer_scan_start();
++#else
+   // Enable DMA after ADC initialization
+   dma_channel_enable(DMA1_CHANNEL1, TRUE);
+   // Start the ADC conversion
+@@ -285,8 +575,67 @@ void analog_init(void) {
+   // Wait for the ADC values to be initialized
+   while (!adc_initialized)
+     ;
++#endif
+ }
+ 
++#if defined(ADC_MUX_TIMER_SCAN)
++void analog_task(void) {
++  if (!scan_running)
++    return;
++
++  // Check that the scan is in step: the number of ADC results stored tells
++  // which step of the scan the timer is in, and the timer count tells whether
++  // each select write of that step has been made yet. The counters are read
++  // one after the other, so they are only compared if no result arrived and
++  // the timer did not wrap in the meantime. If one did, the counters are read
++  // once more, right after it.
++  uint32_t results = 0, count_before = 0, count_after = 0;
++  uint32_t writes[TIMER_SCAN_MAX_WRITES] = {0};
++  bool consistent = false;
++  for (uint32_t attempt = 0; attempt < 2 && !consistent; attempt++) {
++    results = TIMER_SCAN_LENGTH - dma_data_number_get(DMA1_CHANNEL1);
++    count_before = tmr_counter_value_get(TMR1);
++    for (uint32_t w = 0; w < num_writes; w++)
++      writes[w] = (MUX_SCAN_LENGTH - dma_data_number_get(write_dma[w])) %
++                  MUX_SCAN_LENGTH;
++    count_after = tmr_counter_value_get(TMR1);
++    consistent =
++        count_after >= count_before &&
++        results == TIMER_SCAN_LENGTH - dma_data_number_get(DMA1_CHANNEL1);
++  }
++  if (!consistent)
++    return;
++
++  // With no result of a step stored, the timer is either at the start of that
++  // step or still at the end of the step before it
++  uint32_t step = (results / ADC_NUM_MUX_INPUTS) % MUX_SCAN_LENGTH;
++  if (results % ADC_NUM_MUX_INPUTS == 0 &&
++      count_before >= (ADC_NUM_MUX_INPUTS + 1U) * scan_conversion / 2U)
++    step = (step + MUX_SCAN_LENGTH - 1U) % MUX_SCAN_LENGTH;
++
++  for (uint32_t w = 0; w < num_writes; w++) {
++    uint32_t expected;
++    if (count_after + TIMER_SCAN_CHECK_MARGIN < write_count[w])
++      // The write of this step is still to come
++      expected = step;
++    else if (count_before > write_count[w] + TIMER_SCAN_CHECK_MARGIN)
++      // The write of this step has been made
++      expected = (step + 1U) % MUX_SCAN_LENGTH;
++    else
++      // Too close to the write to tell
++      continue;
++
++    if (writes[w] != expected) {
++      // Out of step: the keys would be read from the wrong inputs
++      scan_restarts++;
++      scan_running = timer_scan_start();
++      return;
++    }
++  }
++}
++
++uint16_t analog_read(uint8_t key) { return scan_buffer[key_slot[key]]; }
++#else
+ void analog_task(void) {}
+ 
+ uint16_t analog_read(uint8_t key) { return adc_values[key]; }
+@@ -384,3 +733,4 @@ void TMR6_GLOBAL_IRQHandler(void) {
+   }
+ }
+ #endif
++#endif

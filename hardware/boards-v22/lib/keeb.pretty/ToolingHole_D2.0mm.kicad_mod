@@ -1,0 +1,9 @@
+(footprint "ToolingHole_D2.0mm"
+  (layer "F.Cu")
+  (uuid "10db92b2-1657-520f-b088-8a37ed466d1e")
+  (at 0 0)
+  (property "Reference" "REF**" (at 0 -1.6 0) (layer "F.Fab") (uuid "5b8caa5f-7eed-55b7-95e5-df7f487cff44") (effects (font (size 0.8 0.8) (thickness 0.12))))
+  (property "Value" "ToolingHole_D2.0mm" (at 0 1.6 0) (layer "F.Fab") (hide yes) (uuid "0ec1b471-a366-5eb8-8ec2-54c72f7a7094") (effects (font (size 0.8 0.8) (thickness 0.12))))
+  (attr board_only exclude_from_pos_files exclude_from_bom)
+  (pad "" np_thru_hole circle (at 0 0) (size 2 2) (drill 2) (layers "*.Cu" "*.Mask") (uuid "4e9d0f39-c8d1-50b0-ab40-b39c017c4b76"))
+)

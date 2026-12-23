@@ -1,0 +1,25 @@
+/*
+ * Timer-driven scanning (DRAFT - model-checked only, never run on a chip; leave it out for the first power-up).
+ * Needs patches 0001, 0002 and 0003. The chip's timer starts each group of conversions and moves the select lines
+ * through DMA; no interrupt runs during a scan. keyboard.json "delay" is not used while this is on.
+ * To go back: delete the line below and rebuild. The driver then compiles to the same code as without patch 0003.
+ */
+#define ADC_MUX_TIMER_SCAN
+
+/*
+ * Shortest time each sensor line gets between its mux switching and its sample, in nanoseconds.
+ * 3000 gives 32,900 scans per second in the model (30.4 us per scan), above the 32,000 that commercial boards
+ * advertise. The converter then runs almost back to back; 3000 is the limit with the default guard.
+ * Estimated cost: at most about 1 ADC count of a fully pressed neighbour leaking into a reading (0.2 at the
+ * default), against about 6 counts of sensor noise. Confirm with the hold-one-key test on the board.
+ * If a resting reading moves in that test: 3660 (29,100 scans per second, about 0.5 count), or delete the line
+ * for the default 4600 (25,000 scans per second, the same settle time as the interrupt-driven scan).
+ */
+#define ADC_MUX_TIMER_SCAN_SETTLE_NS 3000
+
+/*
+ * Optional. Margin between the end of a group's last sample and its select lines moving, in nanoseconds.
+ * Default 300. Raise it (for example to 600) if holding one key shifts another key's resting reading only while
+ * this option is on. Each 100 ns costs 0.6 to 1.2 us per scan.
+ */
+// #define ADC_MUX_TIMER_SCAN_GUARD_NS 300

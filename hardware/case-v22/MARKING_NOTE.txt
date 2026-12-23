@@ -1,0 +1,46 @@
+LASER MARKING - after anodising: top shells (sections 1-3), pucks (4) and bottom plates (5)
+Process: fibre-laser mark through the anodising (bright marks on the anodised colour), no measurable depth.
+All files use the case's own coordinates (mm), so they line up with the top-shell models with no offset.
+SVG: y down. DXF: y up (CAD convention), units mm.
+
+1. TEXT, LEFT HALF  (he_main_marking.dxf / .svg, DXF layer MARKING, filled outlines)
+   THEE REALITY / OF THINGS.            Inter Display Medium, 1.67 mm cap height, letter-spaced to one 15.5 mm width
+   Quote, Inter Display Italic, 1.59 mm cap height, ragged right, natural spacing, 8 lines:
+     From the only / decision, there's / an unavoidable / direction towards / associating a /
+     clear reflection, / which can be / called forward.
+   Position: flat strip right of the inner key column, left edge 0.5 mm from the keycaps, ending just above the feather.
+             Block x 97.54..115.18, y 6.60..27.89 (board/KiCad coordinates, y down).
+
+2. TEXT, RIGHT HALF  (he_remote_marking.dxf / .svg, DXF layer MARKING, filled outlines)
+   TETRA (Inter Display Bold) / RELEASE 1 (Inter Display Medium), 1.67 mm cap height (same as the company name),
+   normal spacing, horizontal, right edge 0.5 mm from the inner keycaps, just above the feather.
+   Block x 23.33..34.45, y 22.85..26.75.
+
+3. PEACOCK FEATHER, BOTH HALVES  (he_main_feather / he_remote_feather .dxf/.svg, DXF layer FEATHER_LINES)
+   Every element is a 0.08 mm line; nothing is filled. Mirrored on the two halves, tilted 35 deg.
+   The eye follows Darwin's description of the peacock ocellus, from the centre out: the heart-shaped centre is
+   deliberately left UNMARKED (dark anodised colour) with a V notch on the shaft line; then a dense band, a broad
+   sparser band, two narrow rings, a slightly wider unmarked gap round the upper part, and the outer barbs with ragged
+   tips. Each band keeps its proportion all round the eye; every gap between bands is 0.22 mm; the notch fades outward
+   band by band. Barbs are herringbone off a central shaft, parallel within each band, so no two lines touch.
+   Position: the pocket under the inner key column, between the thumb keys and the edge by the link USB-C.
+   13.0 x 15.8 mm overall.  Left half: x 97.7..110.7, y 29.1..44.9     Right half: x 21.3..34.3, y 29.0..44.8
+
+Clearances for everything: at least 0.5 mm from every keycap footprint, 1 mm from the edge chamfer, 1 mm between
+text and feather. Mark only: do not engrave deep (the skin is 1.2 mm thick over the switch posts).
+
+4. PUCK MARKS, BOTH PUCKS  (puck_marks.dxf / .svg, layer PUCK_MARKS; the puck's own coordinates, centre 0,0, seen from
+   underneath, i.e. the face with the 1/4" thread and the pin holes). Same marks on both pucks.
+   - "1" and "2" (1.1 mm tall) inside the ring of 4 pin holes, one beside each hole: the two opposite pin pairs.
+   - The six setting names A1 A2 A3 B1 B2 B3 (0.95 mm tall) round the outer edge of that face, outside where the arm's
+     mount sits.
+
+5. CASE LINE, BOTH BOTTOM PLATES, UNDERSIDE  (he_main_puck_marks / he_remote_puck_marks .dxf/.svg, layer PUCK_MARKS;
+   board coordinates like the other files). One radial line, 0.45 x 1.65 mm, just outside the puck's edge. No text.
+
+HOW TO READ A SETTING: the name on the puck's rim that sits at the case line, then the pin pair the arm is on, e.g. A1-2.
+   12 settings x the arm either way round = 24 angles, 15 deg apart, none repeated.
+   The same angle on the other half (mirror image): swap A and B, 1 and 3, and pair 1 and 2.
+   A1-1 <-> B3-2, A1-2 <-> B3-1, A2-1 <-> B2-2, A2-2 <-> B2-1, A3-1 <-> B1-2, A3-2 <-> B1-1.
+
+NOT A MARK: the 2 mm hole in the LEFT bottom plate near its outer edge is the flash-button hole (it is in the model).

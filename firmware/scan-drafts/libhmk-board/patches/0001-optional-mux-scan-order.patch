@@ -1,0 +1,76 @@
+diff --git a/src/hardware/at32f405xx/analog.c b/src/hardware/at32f405xx/analog.c
+index dc511a8..82ef7fd 100644
+--- a/src/hardware/at32f405xx/analog.c
++++ b/src/hardware/at32f405xx/analog.c
+@@ -64,6 +64,25 @@ static const uint16_t mux_input_matrix[][ADC_NUM_MUX_INPUTS] =
+ 
+ _Static_assert(M_ARRAY_SIZE(mux_input_matrix) == (1 << ADC_NUM_MUX_SELECT_PINS),
+                "Invalid number of multiplexer select pins");
++
++#if defined(ADC_MUX_SCAN_ORDER)
++// Optional: the multiplexer channels to scan, in order. Channels that are not
++// listed are never selected, so a keyboard that wires only some of the
++// channels does not spend scan time on the empty ones. If consecutive entries
++// (including last -> first) differ in one bit, only one select line toggles
++// per step.
++static const uint8_t mux_scan_order[] = ADC_MUX_SCAN_ORDER;
++
++_Static_assert(M_ARRAY_SIZE(mux_scan_order) >= 1 &&
++                   M_ARRAY_SIZE(mux_scan_order) <=
++                       (1 << ADC_NUM_MUX_SELECT_PINS),
++               "Invalid multiplexer scan order");
++#define MUX_SCAN_LENGTH M_ARRAY_SIZE(mux_scan_order)
++#define MUX_SCAN_CHANNEL(i) (mux_scan_order[(i)])
++#else
++#define MUX_SCAN_LENGTH (1U << ADC_NUM_MUX_SELECT_PINS)
++#define MUX_SCAN_CHANNEL(i) ((uint8_t)(i))
++#endif
+ #endif
+ 
+ #if ADC_NUM_RAW_INPUTS > 0
+@@ -137,7 +156,10 @@ void analog_init(void) {
+     gpio_init_struct.gpio_drive_strength = GPIO_DRIVE_STRENGTH_STRONGER;
+     gpio_init(mux_select_ports[i], &gpio_init_struct);
+ 
+-    gpio_bits_write(mux_select_ports[i], mux_select_pins[i], TRUE);
++    // Select the first channel of the scan, so the first conversion already
++    // reads the channel it is stored under
++    gpio_bits_write(mux_select_ports[i], mux_select_pins[i],
++                    (confirm_state)((MUX_SCAN_CHANNEL(0) >> i) & 1));
+   }
+ #endif
+ 
+@@ -228,7 +250,9 @@ uint16_t analog_read(uint8_t key) { return adc_values[key]; }
+ 
+ void DMA1_Channel1_IRQHandler(void) {
+ #if ADC_NUM_MUX_INPUTS > 0
+-  static uint8_t current_mux_channel = 0;
++  // Position in the scan, and the multiplexer channel selected at that position
++  static uint8_t scan_index = 0;
++  const uint8_t current_mux_channel = MUX_SCAN_CHANNEL(scan_index);
+ #endif
+ 
+   if (dma_interrupt_flag_get(DMA1_FDT1_FLAG) == SET) {
+@@ -252,16 +276,16 @@ void DMA1_Channel1_IRQHandler(void) {
+ #endif
+ 
+ #if ADC_NUM_MUX_INPUTS > 0
+-    current_mux_channel =
+-        (current_mux_channel + 1) & ((1 << ADC_NUM_MUX_SELECT_PINS) - 1);
++    scan_index = (uint8_t)((scan_index + 1U) % MUX_SCAN_LENGTH);
+     // We initialize all the ADC values when we have gone through all the
+-    // multiplexer input channels.
+-    adc_initialized |= (current_mux_channel == 0);
++    // scanned multiplexer input channels.
++    adc_initialized |= (scan_index == 0);
+ 
+-    // Set the multiplexer select pins
++    // Set the multiplexer select pins for the next channel of the scan
++    const uint8_t next_mux_channel = MUX_SCAN_CHANNEL(scan_index);
+     for (uint32_t i = 0; i < ADC_NUM_MUX_SELECT_PINS; i++)
+       gpio_bits_write(mux_select_ports[i], mux_select_pins[i],
+-                      (confirm_state)((current_mux_channel >> i) & 1));
++                      (confirm_state)((next_mux_channel >> i) & 1));
+ 
+     // Delay to allow the multiplexer outputs to settle
+     tmr_counter_enable(TMR6, TRUE);

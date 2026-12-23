@@ -1,0 +1,13 @@
+(footprint "SOT-23-5"
+  (layer "B.Cu")
+  (uuid "10db92b2-1657-520f-b088-8a37ed466d1e")
+  (at 0 0)
+  (property "Reference" "REF**" (at 0 -1.6 0) (layer "B.Fab") (uuid "5b8caa5f-7eed-55b7-95e5-df7f487cff44") (effects (font (size 0.8 0.8) (thickness 0.12)) (justify mirror)))
+  (property "Value" "SOT-23-5" (at 0 1.6 0) (layer "B.Fab") (hide yes) (uuid "0ec1b471-a366-5eb8-8ec2-54c72f7a7094") (effects (font (size 0.8 0.8) (thickness 0.12)) (justify mirror)))
+  (attr smd)
+  (pad "1" smd roundrect (at 1.1375 -0.95) (size 1.325 0.6) (layers "B.Cu" "B.Paste" "B.Mask") (roundrect_rratio 0.25) (uuid "4e9d0f39-c8d1-50b0-ab40-b39c017c4b76"))
+  (pad "2" smd roundrect (at 1.1375 0) (size 1.325 0.6) (layers "B.Cu" "B.Paste" "B.Mask") (roundrect_rratio 0.25) (uuid "74f18816-90bd-5ba8-abe4-6d38fc6c86d1"))
+  (pad "3" smd roundrect (at 1.1375 0.95) (size 1.325 0.6) (layers "B.Cu" "B.Paste" "B.Mask") (roundrect_rratio 0.25) (uuid "f7eb4c52-19e8-5548-97c0-11100481e570"))
+  (pad "4" smd roundrect (at -1.1375 0.95) (size 1.325 0.6) (layers "B.Cu" "B.Paste" "B.Mask") (roundrect_rratio 0.25) (uuid "c3d0310c-d127-5341-a080-36e202c68c7f"))
+  (pad "5" smd roundrect (at -1.1375 -0.95) (size 1.325 0.6) (layers "B.Cu" "B.Paste" "B.Mask") (roundrect_rratio 0.25) (uuid "1e7ea517-5afb-5f28-b615-7433de81a6d4"))
+)

@@ -1,0 +1,9 @@
+(footprint "TestPoint_Pad_D1.5mm"
+  (layer "B.Cu")
+  (uuid "10db92b2-1657-520f-b088-8a37ed466d1e")
+  (at 0 0)
+  (property "Reference" "REF**" (at 0 -1.6 0) (layer "B.Fab") (uuid "5b8caa5f-7eed-55b7-95e5-df7f487cff44") (effects (font (size 0.8 0.8) (thickness 0.12)) (justify mirror)))
+  (property "Value" "TestPoint_Pad_D1.5mm" (at 0 1.6 0) (layer "B.Fab") (hide yes) (uuid "0ec1b471-a366-5eb8-8ec2-54c72f7a7094") (effects (font (size 0.8 0.8) (thickness 0.12)) (justify mirror)))
+  (attr smd)
+  (pad "1" smd circle (at 0 0) (size 1.2 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (uuid "4e9d0f39-c8d1-50b0-ab40-b39c017c4b76"))
+)

@@ -1,0 +1,75 @@
+TETRA RELEASE 1 - EVERYTHING TO ORDER, IN ORDER
+Thee Reality of Things. This folder replaces Tetra_JLC_order (do not upload anything from the old folder).
+Changes since that folder: a flash button on the left board (S1) and a 2 mm hole in the left bottom plate to press it;
+the puck now has 4 pin holes and its settings are read off one line on the case; the puck sits nearer the middle of the
+keys; the bottom plates have no rubber-foot pockets; the 4 unused pin holes between the keys are gone from both boards.
+Keycaps are not in here: they come from 3dkeycap (see the Tetra_keycap_order folder).
+
+STEP 1 - FIRST, TODAY: the link sockets (JLC Global Sourcing, about 9-15 days to reach JLC)
+   JLC site -> Parts Manager -> Order Parts -> Global Sourcing Parts
+   Search C9900018430 (USB-C socket, Amphenol 12401610E4#2A) -> buy 10-12.
+   Wait until they show in your parts library before Step 2's assembly order, or the boards come without link sockets.
+   (If you already bought these for the earlier order, skip this step.)
+
+STEP 2 - BOTH BOARDS, ONE PANEL (JLCPCB)            folder 1_Boards_JLCPCB
+   If the earlier, unpaid board order is still in your cart: delete it, then upload these files instead.
+   Upload:   tetra_panel_gerbers.zip
+   Settings: 4 layers | thickness 1.2 mm (NOT 1.6) | FR-4 | ENIG (1 u" gold) | green | everything else default
+             Different Design: 2   (Delivery Format switches to "Panel by Customer" by itself)
+             Panel Qty: 5           (= 5 left + 5 right boards)
+             Stackup: JLC default for 1.2 mm | Impedance control: no
+             Mark on PCB: "Remove Mark" (or "specify position" if offered; the frame has a spot for it)
+   Assembly: ON | Standard PCBA | assemble the BOTTOM side | quantity 2 (or 5 to assemble every panel)
+             Edge rails / fiducials: Added by Customer | Tooling holes: Added by Customer
+   BOM:      tetra_panel_bom.csv          CPL: tetra_panel_cpl.csv
+   Expect:   29 part lines, 228 parts per panel. If the 100 nF line (C1591) is not matched, pick it by hand.
+             J2 and J2_R must show as your Global Sourcing part from Step 1.
+   BEFORE PAYING - placement preview, on BOTH halves, check the pin-1 dot / orientation of:
+             controller U4 (left only) | amplifiers U20-U22 | muxes U10-U12 | a few Hall sensors HS |
+             regulators | both USB-C sockets J1, J2 on the board edge |
+             NEW: the flash button S1 (left half, top right of the controller): its two tabs must sit on its two pads,
+             which run left-right. If it shows turned 90 deg, rotate it by 90.
+             Rotate anything that is off, then save to cart.
+   If JLC refuses the panel or quotes much more than about $75 for the bare panel: use Backup_separate_boards instead
+   (same boards, two orders: Different Design 1, Single PCB, qty 5 each, let JLC add its own rails, same settings,
+   each with its own bom/cpl). Use EITHER the panel OR the backup, never both.
+
+STEP 3 - OPTIONAL, same checkout (LCSC parts)
+   10 x 2.2 nF C0G 0603 (C107043) and 10 x 1 nF C0G 0603 - for the sensor-capacitor test on the first board
+   4 x DRV5055A4QDBZR (C266123) - spare Hall sensors for rework
+
+STEP 4 - CHECKOUT the boards: everything above goes in one cart, one payment.
+
+STEP 5 - ALUMINIUM CASE (JLCCNC)               folder 2_Case_JLCCNC
+   6 parts: he_main_top_shell, he_main_bottom_plate, he_remote_top_shell, he_remote_bottom_plate, 2 x puck (same part).
+   6061 aluminium, bead-blasted, CLEAR (silver) anodised, then laser-marked per MARKING_NOTE.txt (top text and feather, puck names, one line per
+   bottom plate). Threads: YES - per half 5 x M2 (case screws) and 6 x M2.5 (puck bolts), all blind; the puck's blind
+   3/8"-16 UNC (ARRI pin-lock standard), 6.5 mm of full thread.
+   Upload the 5 .step files: he_main_top_shell, he_main_bottom_plate, he_remote_top_shell, he_remote_bottom_plate, puck
+   (order the puck x2), with Tetra_case_drawing.pdf (thread callouts) +
+   the marking .dxf files. In the quote: Threads YES (per the drawing), finish bead-blast + clear anodise,
+   laser marking per MARKING_NOTE.txt. The .stl files in the zip are previews only.
+
+BUY ELSEWHERE
+   36 Kailh Star Magnetic Mini switches CPG1353C01D01-03 + spares
+   Full-featured USB-C cable, 1 m or shorter, for the link between halves (charge-only cables do not work)
+   Case screws: 10 x M2x8 low-head hex socket (DIN 7984), A2 stainless or titanium (non-magnetic is best near the sensors)
+   Puck bolts: 8 x M2.5x8 low-head hex socket (DIN 7984), stainless: 3 per puck + spares. Use 8 mm: a 10 mm bolt
+   bottoms out in its hole before the puck is tight (it still cannot reach the board).
+   USB-C cable to the PC. (No rubber feet needed; stick-on ones can go anywhere on the plain bottom plate.)
+   Tightening: snug only, by hand with a small hex key - about 0.15 N.m for the M2 case screws, 0.3 N.m for the puck bolts.
+   Mount: SmallRig Rosette Magic Arm (4899 7" or 4900 11") or SmallRig Magic Arm 3874 - use the arm's 3/8"-16 end
+   with its ARRI locating pins (9 mm either side of the screw, the ARRI pin-lock standard). Any 3/8"-16 ARRI-pin
+   accessory fits. For a 1/4"-20 screw, add a 3/8"-16 to 1/4"-20 reducer bushing (thread adapter) in the puck.
+   The screw can go in up to 6.5 mm. Unbolt the puck to use the keyboard flat on a desk.
+
+PUCK SETTINGS: bolt the puck on with any of its 3 bolts in either set of case threads (6 ways). The name on the puck's
+   rim that sits at the case's line, plus the pin pair the arm is on (1 or 2), names the setting, e.g. A1-2.
+   24 angles, 15 deg apart. The same angle on the other half: swap A and B, 1 and 3, and pair 1 and 2 (A1-2 <-> B3-1).
+
+FLASHING: with the left half unplugged, push a toothpick into the small hole near the left bottom plate's outer edge,
+   hold it in, plug the USB cable in, then let go: the controller starts in its USB bootloader (DFU) and the
+   firmware can be flashed. (The old method, bridging test pads TP4 and TP5 inside, still works.)
+
+WHEN THE BOARDS ARRIVE: break the halves out of the frame (see ORDER_SHEET), power one half with no link cable,
+check the current and the 3.3 V supply, flash with libhmk + patches 0001 and 0002, then fit switches.

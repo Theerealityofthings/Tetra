@@ -1,0 +1,13 @@
+(footprint "GuardRing_Touchpad"
+  (version 20240108) (generator "pcbnew") (generator_version "8.0")
+  (layer "F.Cu")
+  (property "Reference" "REF**" (at 0 -6.5 0) (layer "F.Fab") (uuid "3fe51dec-fced-5e8d-a498-b81b6c4c8e99") (effects (font (size 1 1) (thickness 0.15))))
+  (property "Value" "GuardRing_Touchpad" (at 0 -7.5 0) (layer "F.Fab") (uuid "7f58ad11-a52f-54fe-bc0d-821246e6d57f") (effects (font (size 1 1) (thickness 0.15))))
+  (property "Footprint" "keeb:GuardRing_Touchpad" (at 0 0 0) (layer "F.Fab") (hide yes) (uuid "8c729346-3961-5f67-ba8a-451cebb3c20e") (effects (font (size 1 1) (thickness 0.15))))
+  (property "Datasheet" "" (at 0 0 0) (layer "F.Fab") (hide yes) (uuid "27503482-09af-5a00-b993-ce8bf6e7b1e9") (effects (font (size 1 1) (thickness 0.15))))
+  (property "Description" "" (at 0 0 0) (layer "F.Fab") (hide yes) (uuid "4f0a6004-0255-522e-a40e-142fd2086183") (effects (font (size 1 1) (thickness 0.15))))
+  (attr smd board_only exclude_from_pos_files exclude_from_bom)
+  (pad "G1" smd rect (at -2.5 69.75) (size 1 145.5) (layers "F.Cu") (uuid "35292917-e943-56cb-99a3-3f703fc78217"))
+  (pad "G2" smd rect (at 139.5 -2.5) (size 285 1) (layers "F.Cu") (uuid "654c7f79-1738-5d37-b9f9-0c86669c9171"))
+  (pad "G3" smd rect (at 139.5 142) (size 285 1) (layers "F.Cu") (uuid "82ea5ee6-c3c6-5b2c-a80b-669dd9ffbcc0"))
+)

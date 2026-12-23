@@ -1,0 +1,113 @@
+== Tetra config (two select groups, scan order 1,3,2,6,4,5), defaults
+init: 67 us, scan running 1, keys 36, wrong after init 0
+timing: step 1439 counts = 6.662 us, scan 39.97 us = 25017 scans/s; writes at 445 (port C) 925 (port B) 925 (port C)
+fault-free: 20000 loop passes over 1148 ms, passes with a wrong key 0, restarts 0, samples 1034185, spoiled samples 0, triggers ignored 0,
+shortest settle before a sample 4.648 us, measured step 6.662 us
+fault lost ADC trigger : 200 trials, not repaired 0, longest time to repair 282 us, loop passes that read a wrong key: mean 0.1, most 1
+fault lost select write: 200 trials, not repaired 0, longest time to repair 406 us, loop passes that read a wrong key: mean 0.2, most 4
+after the faults: passes with a wrong key 0, further restarts 0
+RESULT: ok
+== Tetra, converter starts at once, DMA writes at once
+init: 67 us, scan running 1, keys 36, wrong after init 0
+timing: step 1439 counts = 6.662 us, scan 39.97 us = 25017 scans/s; writes at 445 (port C) 925 (port B) 925 (port C)
+fault-free: 20000 loop passes over 1150 ms, passes with a wrong key 0, restarts 0, samples 1035756, spoiled samples 0, triggers ignored 0,
+shortest settle before a sample 4.602 us, measured step 6.662 us
+fault lost ADC trigger : 200 trials, not repaired 0, longest time to repair 282 us, loop passes that read a wrong key: mean 0.1, most 1
+fault lost select write: 200 trials, not repaired 0, longest time to repair 427 us, loop passes that read a wrong key: mean 0.3, most 3
+after the faults: passes with a wrong key 0, further restarts 0
+RESULT: ok
+== Tetra, converter starts 0.30 us late, DMA writes 0.14 us late
+init: 67 us, scan running 1, keys 36, wrong after init 0
+timing: step 1439 counts = 6.662 us, scan 39.97 us = 25017 scans/s; writes at 445 (port C) 925 (port B) 925 (port C)
+fault-free: 20000 loop passes over 1149 ms, passes with a wrong key 0, restarts 0, samples 1035075, spoiled samples 0, triggers ignored 0,
+shortest settle before a sample 4.759 us, measured step 6.662 us
+fault lost ADC trigger : 200 trials, not repaired 0, longest time to repair 282 us, loop passes that read a wrong key: mean 0.1, most 1
+fault lost select write: 200 trials, not repaired 0, longest time to repair 406 us, loop passes that read a wrong key: mean 0.3, most 3
+after the faults: passes with a wrong key 0, further restarts 0
+RESULT: ok
+== Tetra, 1.5-cycle sampling
+init: 60 us, scan running 1, keys 36, wrong after init 0
+timing: step 1295 counts = 5.995 us, scan 35.97 us = 27799 scans/s; writes at 301 (port C) 637 (port B) 637 (port C)
+fault-free: 20000 loop passes over 1150 ms, passes with a wrong key 0, restarts 0, samples 1151076, spoiled samples 0, triggers ignored 0,
+shortest settle before a sample 4.648 us, measured step 5.995 us
+fault lost ADC trigger : 200 trials, not repaired 0, longest time to repair 434 us, loop passes that read a wrong key: mean 0.3, most 3
+fault lost select write: 200 trials, not repaired 0, longest time to repair 394 us, loop passes that read a wrong key: mean 0.5, most 5
+after the faults: passes with a wrong key 0, further restarts 0
+RESULT: ok
+== Tetra, 13.5-cycle sampling
+init: 74 us, scan running 1, keys 36, wrong after init 0
+timing: step 1583 counts = 7.329 us, scan 43.97 us = 22742 scans/s; writes at 589 (port C) 1213 (port B) 1213 (port C)
+fault-free: 20000 loop passes over 1142 ms, passes with a wrong key 0, restarts 0, samples 934935, spoiled samples 0, triggers ignored 0,
+shortest settle before a sample 4.648 us, measured step 7.329 us
+fault lost ADC trigger : 200 trials, not repaired 0, longest time to repair 291 us, loop passes that read a wrong key: mean 0.0, most 1
+fault lost select write: 200 trials, not repaired 0, longest time to repair 347 us, loop passes that read a wrong key: mean 0.3, most 3
+after the faults: passes with a wrong key 0, further restarts 0
+RESULT: ok
+== Tetra, settle 3660 ns
+init: 59 us, scan running 1, keys 36, wrong after init 0
+timing: step 1236 counts = 5.722 us, scan 34.33 us = 29126 scans/s; writes at 445 (port C) 925 (port B) 925 (port C)
+fault-free: 20000 loop passes over 1152 ms, passes with a wrong key 0, restarts 0, samples 1207440, spoiled samples 0, triggers ignored 0,
+shortest settle before a sample 3.708 us, measured step 5.722 us
+fault lost ADC trigger : 200 trials, not repaired 0, longest time to repair 383 us, loop passes that read a wrong key: mean 0.1, most 2
+fault lost select write: 200 trials, not repaired 0, longest time to repair 413 us, loop passes that read a wrong key: mean 0.3, most 3
+after the faults: passes with a wrong key 0, further restarts 0
+RESULT: ok
+== Tetra, settle 1000 ns, guard 150 ns (as fast as the converter allows)
+init: 50 us, scan running 1, keys 36, wrong after init 0
+timing: step 1026 counts = 4.750 us, scan 28.50 us = 35088 scans/s; writes at 413 (port C) 893 (port B) 893 (port C)
+fault-free: 20000 loop passes over 1162 ms, passes with a wrong key 0, restarts 0, samples 1468328, spoiled samples 0, triggers ignored 0,
+shortest settle before a sample 2.884 us, measured step 4.750 us
+fault lost ADC trigger : 200 trials, not repaired 0, longest time to repair 318 us, loop passes that read a wrong key: mean 0.2, most 2
+fault lost select write: 200 trials, not repaired 0, longest time to repair 466 us, loop passes that read a wrong key: mean 0.4, most 4
+after the faults: passes with a wrong key 0, further restarts 0
+RESULT: ok
+== Tetra, main loop 15 us
+init: 67 us, scan running 1, keys 36, wrong after init 0
+timing: step 1439 counts = 6.662 us, scan 39.97 us = 25017 scans/s; writes at 445 (port C) 925 (port B) 925 (port C)
+fault-free: 20000 loop passes over 438 ms, passes with a wrong key 0, restarts 0, samples 394344, spoiled samples 0, triggers ignored 0,
+shortest settle before a sample 4.648 us, measured step 6.662 us
+fault lost ADC trigger : 200 trials, not repaired 0, longest time to repair 220 us, loop passes that read a wrong key: mean 0.1, most 2
+fault lost select write: 200 trials, not repaired 0, longest time to repair 223 us, loop passes that read a wrong key: mean 0.3, most 3
+after the faults: passes with a wrong key 0, further restarts 0
+RESULT: ok
+== Tetra, main loop 200 us
+init: 67 us, scan running 1, keys 36, wrong after init 0
+timing: step 1439 counts = 6.662 us, scan 39.97 us = 25017 scans/s; writes at 445 (port C) 925 (port B) 925 (port C)
+fault-free: 20000 loop passes over 4148 ms, passes with a wrong key 0, restarts 0, samples 3735681, spoiled samples 0, triggers ignored 0,
+shortest settle before a sample 4.648 us, measured step 6.662 us
+fault lost ADC trigger : 200 trials, not repaired 0, longest time to repair 603 us, loop passes that read a wrong key: mean 0.1, most 1
+fault lost select write: 200 trials, not repaired 0, longest time to repair 1028 us, loop passes that read a wrong key: mean 0.2, most 3
+after the faults: passes with a wrong key 0, further restarts 0
+RESULT: ok
+== one select group, scan order 1,3,2,6,4,5
+init: 86 us, scan running 1, keys 36, wrong after init 0
+timing: step 1919 counts = 8.884 us, scan 53.31 us = 18760 scans/s; writes at 925 (port C)
+fault-free: 20000 loop passes over 1086 ms, passes with a wrong key 0, restarts 0, samples 733656, spoiled samples 0, triggers ignored 0,
+shortest settle before a sample 4.648 us, measured step 8.884 us
+fault lost ADC trigger : 200 trials, not repaired 0, longest time to repair 362 us, loop passes that read a wrong key: mean 0.2, most 2
+fault lost select write: 200 trials, not repaired 0, longest time to repair 365 us, loop passes that read a wrong key: mean 0.2, most 3
+after the faults: passes with a wrong key 0, further restarts 0
+RESULT: ok
+== one select group, stock order (8 positions)
+init: 104 us, scan running 1, keys 36, wrong after init 0
+timing: step 1919 counts = 8.884 us, scan 71.07 us = 14070 scans/s; writes at 925 (port C)
+fault-free: 20000 loop passes over 1090 ms, passes with a wrong key 0, restarts 0, samples 736158, spoiled samples 0, triggers ignored 0,
+shortest settle before a sample 4.648 us, measured step 8.884 us
+fault lost ADC trigger : 200 trials, not repaired 0, longest time to repair 317 us, loop passes that read a wrong key: mean 0.2, most 2
+fault lost select write: 200 trials, not repaired 0, longest time to repair 383 us, loop passes that read a wrong key: mean 0.2, most 3
+after the faults: passes with a wrong key 0, further restarts 0
+RESULT: ok
+== Tetra, settle 3000 ns (the packaged setting: at least 32,000 scans per second)
+init: 53 us, scan running 1, keys 36, wrong after init 0
+timing: step 1093 counts = 5.060 us, scan 30.36 us = 32937 scans/s; writes at 445 (port C) 925 (port B) 925 (port C)
+fault-free: 20000 loop passes over 1163 ms, passes with a wrong key 0, restarts 0, samples 1378787, spoiled samples 0, triggers ignored 0,
+shortest settle before a sample 3.046 us, measured step 5.060 us
+fault lost ADC trigger : 200 trials, not repaired 0, longest time to repair 301 us, loop passes that read a wrong key: mean 0.1, most 1
+fault lost select write: 200 trials, not repaired 0, longest time to repair 361 us, loop passes that read a wrong key: mean 0.5, most 5
+after the faults: passes with a wrong key 0, further restarts 0
+RESULT: ok
+== Tetra, trigger never starts the converter
+dead trigger: init returned after 188 ms, scan running 0, timer stopped 1, all readings zero 1, analog_task costs 0.00 us per pass
+== Tetra, converter starts 0.56 us late with the 0.30 us guard (expected to fail: shows what a too-short guard does)
+fault-free: 20000 loop passes over 1147 ms, passes with a wrong key 20000, restarts 0, samples 1033140, spoiled samples 344380, triggers ignored 0,
+RESULT: FAIL
